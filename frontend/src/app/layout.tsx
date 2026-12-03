@@ -6,7 +6,7 @@ import './globals.css'
 import './remixicon.css'
 
 export const metadata: Metadata = {
-  title: 'LZMail',
+  title: '懒猫微邮',
   description: 'Self-hosted NAS email client',
   icons: {
     icon: '/favicon.svg',

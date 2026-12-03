@@ -771,7 +771,7 @@ body {
 .card {
   background: var(--color-bg-card);
   border: 0.6px solid var(--color-border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
 }
 

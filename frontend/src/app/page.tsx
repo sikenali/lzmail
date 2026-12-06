@@ -10,6 +10,7 @@ import {
   ChevronRight, getAccountAvatarBg, Contact
 } from '@/lib/icons'
 import { DateTimePicker } from '@/components/DateTimePicker'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import type { MailStats, Email, Account } from '@/types'
 
 const TrendChart = dynamic(() => import('./TrendChart'), { ssr: false })
@@ -135,6 +136,7 @@ export default function Dashboard() {
           {statCards.map((card, i) => {
             const Icon = card.icon
             return (
+              <Glassify key={i} surface>
               <div key={i} className={`stat-card ${card.statClass}`}>
                 <div className="stat-texts">
                   <strong>{statValues[i]}</strong>
@@ -142,6 +144,7 @@ export default function Dashboard() {
                 </div>
                 <Icon className="stat-icon" />
               </div>
+              </Glassify>
             )
           })}
         </div>
@@ -150,6 +153,7 @@ export default function Dashboard() {
         <div className="workspace-columns">
           {/* 左列：账号同步 / 本地存储 */}
           <div className="left-column">
+            <Glassify surface>
             <section className="card panel-card" style={{ display: 'flex', flexDirection: 'column' }}>
               <div className="panel-header">
                 <span className="title-bar" />
@@ -192,7 +196,9 @@ export default function Dashboard() {
                 })}
               </div>
             </section>
+            </Glassify>
 
+            <Glassify surface>
             <section className="card panel-card" style={{ display: 'flex', flexDirection: 'column' }}>
               <div className="panel-header">
                 <span className="title-bar" style={{ background: 'var(--brand-gold-strong)', boxShadow: '0 0 6px color-mix(in srgb, var(--brand-gold-strong) 45%, transparent)' }} />
@@ -217,10 +223,12 @@ export default function Dashboard() {
                 </div>
               </div>
             </section>
+            </Glassify>
           </div>
 
           {/* 右列：最近邮件 / 邮件趋势 */}
           <div className="right-column">
+            <Glassify surface>
             <section className="card preview-card">
               <div className="preview-header">
                 <div className="preview-title-left">
@@ -272,7 +280,9 @@ export default function Dashboard() {
                 })}
               </div>
             </section>
+            </Glassify>
 
+            <Glassify surface>
             <section className="card preview-card">
               <div className="preview-header">
                 <div className="preview-title-left">
@@ -316,6 +326,7 @@ export default function Dashboard() {
                 <TrendChart data={trendData} />
               </div>
             </section>
+            </Glassify>
           </div>
         </div>
       </div>

@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('lzmail_theme');var dark=false;if(t==='dark'){dark=true}else if(t==='light'){dark=false}else{var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');dark=!!(mq&&mq.matches)}document.documentElement.setAttribute('data-theme',dark?'dark':'light');document.documentElement.style.colorScheme=dark?'dark':'light'}catch(e){}})()` }}
+          dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('lzmail_theme');var glass=t==='glass';var dark=false;if(t==='dark'){dark=true}else if(t==='light'){dark=false}else if(!glass){var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');dark=!!(mq&&mq.matches)}document.documentElement.setAttribute('data-theme',glass?'glass':(dark?'dark':'light'));document.documentElement.style.colorScheme=glass?'light':(dark?'dark':'light')}catch(e){}})()` }}
           suppressHydrationWarning
         />
         <noscript>

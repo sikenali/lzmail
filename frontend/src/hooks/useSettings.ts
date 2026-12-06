@@ -128,7 +128,7 @@ export function useSettings() {
 
     // Initialize theme IMMEDIATELY to prevent flash of wrong theme
     const saved = localStorage.getItem('lzmail_theme')
-    const initialTheme = saved && ['light', 'dark', 'system'].includes(saved)
+    const initialTheme = saved && ['light', 'dark', 'system', 'glass'].includes(saved)
       ? saved
       : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     applyTheme(initialTheme)
@@ -160,7 +160,7 @@ export function useSettings() {
     api.settings.get().then((s) => {
       const mergedSettings = { ...defaults, ...s }
       const localStorageTheme = localStorage.getItem('lzmail_theme')
-      if (localStorageTheme && ['light', 'dark', 'system'].includes(localStorageTheme)) {
+      if (localStorageTheme && ['light', 'dark', 'system', 'glass'].includes(localStorageTheme)) {
         mergedSettings.theme = localStorageTheme
       }
       settingsCache = mergedSettings
@@ -168,9 +168,9 @@ export function useSettings() {
       // Apply theme: prefer the user's explicit localStorage choice, fall back to API, then defaults
       const apiTheme = s?.theme
       const lsThemeForApply = localStorage.getItem('lzmail_theme')
-      const themeToApply = (lsThemeForApply && ['light', 'dark', 'system'].includes(lsThemeForApply)
+      const themeToApply = (lsThemeForApply && ['light', 'dark', 'system', 'glass'].includes(lsThemeForApply)
         ? lsThemeForApply
-        : (apiTheme && ['light', 'dark', 'system'].includes(apiTheme) ? apiTheme : defaults.theme)) as 'light' | 'dark' | 'system'
+        : (apiTheme && ['light', 'dark', 'system', 'glass'].includes(apiTheme) ? apiTheme : defaults.theme)) as 'light' | 'dark' | 'system' | 'glass'
       applyTheme(themeToApply)
       // Apply accent color (localStorage 的显式选择优先，其次 API，再次默认)
       const lsAccent = localStorage.getItem('lzmail_accent_color')

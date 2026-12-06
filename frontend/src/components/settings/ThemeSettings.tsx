@@ -47,6 +47,15 @@ const THEMES: ThemeOption[] = [
     content: '#0F1623',
     previewBg: '#0A0F18',
   },
+  {
+    id: 'glass',
+    name: '液态玻璃 · 极光',
+    desc: '极光折射玻璃质感，控件与卡片由 WebGL 实时渲染',
+    skin: '#E9F6FB',
+    topbar: 'rgba(255,255,255,0.30)',
+    content: 'rgba(255,255,255,0.55)',
+    previewBg: '#DDF3FB',
+  },
 ]
 
 const ACCENTS: AccentOption[] = [
@@ -137,7 +146,7 @@ export function ThemeSettings() {
                     <Check className="w-3 h-3" />
                   </span>
                 )}
-                <span className={`thumb ${theme.id === 'light' ? 'thumb-light' : 'thumb-dark'}`}>
+                <span className={`thumb ${theme.id === 'glass' ? 'thumb-glass' : theme.id === 'light' ? 'thumb-light' : 'thumb-dark'}`}>
                   <span className="thumb-bar" />
                   <span className="thumb-content" />
                 </span>

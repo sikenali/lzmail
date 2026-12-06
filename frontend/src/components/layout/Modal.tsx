@@ -60,6 +60,7 @@ export function Modal({
     >
       <Glassify surface>
       <div
+        className="modal-surface"
         style={{
           display: 'flex',
           flexDirection: 'column',

@@ -6,6 +6,7 @@ import { SETTINGS_EVENT } from '@/hooks/useSettings'
 import { useIsMobile } from '@/hooks/useIsMobile'
 
 const SURFACE_OPTICS: GlassOptics = {
+  tintColor: '#FFFFFF',
   bendMode: 'radial',
   borderColor: '#000000',
   borderAlpha: 0,

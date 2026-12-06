@@ -1406,3 +1406,12 @@ body {
 .thumb-glass { background: linear-gradient(135deg, #DDF6FB 0%, #CFE8FF 45%, #FFE9D6 100%); }
 .thumb-glass .thumb-bar { background: rgba(255, 255, 255, 0.35); }
 .thumb-glass .thumb-content { background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 4px 14px rgba(31, 58, 84, 0.12); }
+
+/* 弹窗玻璃面在 WebGL 就绪前（或不可用时）用足够不透明的白色，避免暗色遮罩透上来导致文字难读 */
+[data-theme="glass"] .settings-panel:not([data-glass-ready]),
+[data-theme="glass"] .modal-surface:not([data-glass-ready]) {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}

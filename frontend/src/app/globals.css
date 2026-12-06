@@ -1351,7 +1351,7 @@ body {
   --modal-shadow: 0 24px 80px rgba(20, 40, 60, 0.26);
   --skeleton-base: rgba(255, 255, 255, 0.35);
   --skeleton-shine: rgba(255, 255, 255, 0.65);
-  --background: var(--color-bg-main);
+  --background: rgba(244, 251, 255, 0.94);
   --card: var(--color-bg-card);
   --card-border: var(--color-border);
   --border: var(--color-border);
@@ -1414,4 +1414,9 @@ body {
   border-color: rgba(255, 255, 255, 0.72) !important;
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* 玻璃控件保留键盘焦点环：上游玻璃就绪规则会把 box-shadow 置空 */
+[data-theme="glass"] [data-glass-host]:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--tech-cyan-rgb), 0.35) !important;
 }

@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useIsMobile } from '@/hooks/useIsMobile'
+import { Glassify } from '@/components/liquid-glass/glassify'
 
 export function Modal({
   open,
@@ -57,6 +58,7 @@ export function Modal({
       style={{ backgroundColor: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)', animation: 'fadeIn 0.25s ease', zIndex: 1000 }}
       onClick={closeOnClickOverlay ? onClose : undefined}
     >
+      <Glassify surface>
       <div
         style={{
           display: 'flex',
@@ -136,6 +138,7 @@ export function Modal({
           </div>
         )}
       </div>
+      </Glassify>
     </div>,
     document.body
   )

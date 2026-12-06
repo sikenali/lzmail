@@ -9,6 +9,7 @@ import { Tooltip } from '@/components/Tooltip'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import type { Account } from '@/types'
 import { MAIL_NAV_ITEMS, navIconColor } from './mailNavItems'
+import { Glassify } from '@/components/liquid-glass/glassify'
 
 function getInitials(name: string): string {
   const clean = name.replace(/@.*$/, '').replace(/[._-]/g, ' ').trim()
@@ -199,6 +200,7 @@ export function TopNav({
       <div className="nav-center">
         {isMobile ? (
           <div style={{ position: 'relative' }}>
+            <Glassify>
             <button
               onClick={() => setFolderMenuOpen(v => !v)}
               className="nav-btn"
@@ -229,6 +231,7 @@ export function TopNav({
                 </span>
               )}
             </button>
+            </Glassify>
             {folderMenuOpen && (
               <>
                 <div className="fixed inset-0 z-40" style={{ backgroundColor: 'transparent' }} onClick={() => setFolderMenuOpen(false)} />
@@ -312,6 +315,7 @@ export function TopNav({
               {MAIL_NAV_ITEMS.map(item => {
                 const active = isActive(item.href, fullPath)
                 return (
+                  <Glassify key={item.href}>
                   <button
                     key={item.href}
                     onClick={() => handleNavClick(item.href)}
@@ -344,6 +348,7 @@ export function TopNav({
                       </span>
                     )}
                   </button>
+                  </Glassify>
                 )
               })}
             </nav>
@@ -405,6 +410,7 @@ export function TopNav({
 
         {onOpenSettings && (
           <Tooltip text="设置" side="bottom">
+            <Glassify>
             <button
               onClick={onOpenSettings}
               className="nav-btn"
@@ -434,11 +440,13 @@ export function TopNav({
                 </span>
               )}
             </button>
+            </Glassify>
           </Tooltip>
         )}
 
         {onOpenAddAccount && (
           <Tooltip text="添加账号" side="bottom">
+            <Glassify>
             <button
               onClick={onOpenAddAccount}
               className="nav-btn"
@@ -446,6 +454,7 @@ export function TopNav({
             >
               <i className="ri-add-line icon"></i>
             </button>
+            </Glassify>
           </Tooltip>
         )}
 

@@ -1,6 +1,7 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { Tooltip } from '@/components/Tooltip'
+import { Glassify } from '@/components/liquid-glass/glassify'
 
 function LogoIcon({ size = 20 }: { size?: number }) {
   return (
@@ -25,14 +26,18 @@ export function PageFooter({
   const actions = (
     <div className="flex items-center gap-2">
       <Tooltip text="写邮件">
+        <Glassify>
         <button onClick={onCompose} className="nav-btn" aria-label="写邮件">
           <i className="ri-quill-pen-line icon"></i>
         </button>
+        </Glassify>
       </Tooltip>
       <Tooltip text="联系人">
+        <Glassify>
         <button onClick={onContacts} className="nav-btn" aria-label="联系人">
           <i className="ri-contacts-book-line icon"></i>
         </button>
+        </Glassify>
       </Tooltip>
     </div>
   )

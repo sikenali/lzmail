@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -143,16 +144,16 @@ function OAuthCallbackInner() {
                   className="w-full h-9 px-3 rounded-lg text-sm outline-none"
                   style={{ border: '0.6px solid var(--color-border)', backgroundColor: 'var(--muted)', color: 'var(--foreground)' }} />
               </div>
-              <button onClick={handleSubmit}
+              <Glassify><button onClick={handleSubmit}
                 className="w-full h-10 rounded-lg text-sm font-medium hover:opacity-90"
                 style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', fontFamily: 'var(--font-display)', boxShadow: '0 4px 18px rgba(var(--tech-cyan-rgb), 0.25)' }}>
                 保存账号
-              </button>
-              <button onClick={() => router.push('/#account')}
+              </button></Glassify>
+              <Glassify><button onClick={() => router.push('/#account')}
                 className="w-full h-9 rounded-lg text-sm"
                 style={{ border: '0.6px solid var(--color-border)', color: 'var(--foreground-tertiary)', backgroundColor: 'transparent' }}>
                 取消
-              </button>
+              </button></Glassify>
             </div>
           </div>
         </div>
@@ -200,11 +201,11 @@ function OAuthCallbackInner() {
                 </svg>
               </div>
               <div className="text-lg font-medium">{message}</div>
-              <button onClick={() => router.push('/#account')}
+              <Glassify><button onClick={() => router.push('/#account')}
                 className="px-4 py-2 rounded-lg text-sm"
                 style={{ border: '0.6px solid var(--color-border)', backgroundColor: 'transparent', color: 'var(--foreground-tertiary)' }}>
                 返回账号管理
-              </button>
+              </button></Glassify>
             </>
           ) : null}
         </div>

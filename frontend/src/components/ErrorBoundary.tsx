@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { Component, ReactNode } from 'react'
 
 interface Props {
@@ -30,13 +31,13 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
             <h2 className="text-lg font-semibold mb-2" style={{ color: 'var(--foreground)' }}>出错了</h2>
             <p className="text-sm mb-4" style={{ color: 'var(--muted-foreground)' }}>{this.state.error?.message}</p>
-            <button
+            <Glassify><button
               onClick={() => { this.setState({ hasError: false, error: null }); window.location.reload() }}
               className="px-4 py-2 rounded-lg text-sm font-medium text-white"
               style={{ backgroundColor: 'var(--primary)' }}
             >
               刷新页面
-            </button>
+            </button></Glassify>
           </div>
         </div>
       )

@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 
 /* 面板内分段控件 — DESIGN.md §2.3.4 类型 C：灰底槽 + 白色滑动块。
    Props:
@@ -21,7 +22,7 @@ export function Seg<T extends string>({ options, value, onChange, size = 'md' }:
       {options.map(o => {
         const active = value === o.value
         return (
-          <button
+          <Glassify key={o.value}><button
             key={o.value}
             onClick={() => onChange(o.value)}
             aria-pressed={active}
@@ -38,7 +39,7 @@ export function Seg<T extends string>({ options, value, onChange, size = 'md' }:
           >
             {o.icon}
             {o.label}
-          </button>
+          </button></Glassify>
         )
       })}
     </div>

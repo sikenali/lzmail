@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { useSettings } from '@/hooks/useSettings'
@@ -86,7 +87,7 @@ export function ProxySettings() {
           </div>
         )}
         <div style={{ padding: '16px 24px', borderTop: '0.6px solid var(--color-border-soft)', display: 'flex', justifyContent: 'flex-end' }}>
-          <button onClick={handleSave} disabled={saving}
+          <Glassify><button onClick={handleSave} disabled={saving}
             style={{
               padding: '0 16px',
               height: 40,
@@ -104,7 +105,7 @@ export function ProxySettings() {
             }}
           >
             {saving ? '保存中…' : '保存设置'}
-          </button>
+          </button></Glassify>
         </div>
       </section>
       <div style={{ fontSize: 12, color: 'var(--foreground-tertiary)' }}>

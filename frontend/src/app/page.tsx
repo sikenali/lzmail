@@ -119,6 +119,7 @@ export default function Dashboard() {
             )}
           </div>
           <div className="title-actions">
+            <Glassify>
             <button
               className="soft-action"
               onClick={() => setRefresh(n => n + 1)}
@@ -127,6 +128,7 @@ export default function Dashboard() {
               <RefreshCw className="w-4 h-4" />
               刷新
             </button>
+            </Glassify>
             <DateTimePicker value={selectedDate} onChange={setSelectedDate} />
           </div>
         </div>
@@ -299,6 +301,7 @@ export default function Dashboard() {
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                     {[7, 14, 30].map((days) => (
+                      <Glassify key={days}>
                       <button
                         key={days}
                         onClick={() => setTrendDays(days)}
@@ -318,6 +321,7 @@ export default function Dashboard() {
                       >
                         {days}天
                       </button>
+                      </Glassify>
                     ))}
                   </div>
                 </div>

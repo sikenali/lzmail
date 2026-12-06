@@ -114,6 +114,7 @@ export function Modal({
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
               {headerExtra}
+              <Glassify>
               <button
                 onClick={onClose}
                 aria-label="关闭"
@@ -123,6 +124,7 @@ export function Modal({
               >
                 <i className="ri-close-line" style={{ fontSize: 18 }}></i>
               </button>
+              </Glassify>
             </div>
           </div>
         )}

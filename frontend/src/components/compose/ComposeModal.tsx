@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { api } from '@/lib/api'
@@ -291,7 +292,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 12 }}>
                 <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-text-secondary)', fontFamily: 'var(--font-family-cn)' }}>发件人</span>
                 <div style={{ position: 'relative' }}>
-                  <button
+                  <Glassify><button
                     style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', height: 38, borderRadius: 8, padding: '0 12px', backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)', cursor: 'pointer', transition: 'border-color var(--transition-base)' }}
                     onClick={() => setShowSenderPicker(v => !v)}
                   >
@@ -304,7 +305,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                     {accounts.length > 1 && (
                       <ChevronDown style={{ width: 16, height: 16, flexShrink: 0, color: 'var(--color-text-muted)', transform: showSenderPicker ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                     )}
-                  </button>
+                  </button></Glassify>
                   {showSenderPicker && accounts.length > 1 && (
                     <div style={{ position: 'absolute', zIndex: 9999, top: '100%', left: 0, marginTop: 4, borderRadius: 12, overflow: 'hidden', backgroundColor: 'var(--color-bg-white)', border: '0.6px solid var(--color-border)', boxShadow: 'var(--shadow-lg), 0 0 0 0.6px rgba(var(--tech-cyan-rgb), 0.12)', minWidth: '100%', maxWidth: 240 }}>
                       {accounts.map(account => (
@@ -329,8 +330,8 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                 <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-text-secondary)', fontFamily: 'var(--font-family-cn)' }}>收件人</span>
                 <ContactPicker value={to} onSelect={emails => setTo(emails.join(', '))} accountId={accountId} />
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  {!showCc && <button onClick={() => setShowCc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)', padding: '4px 0' }}>抄送</button>}
-                  {!showBcc && <button onClick={() => setShowBcc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)', padding: '4px 0' }}>密送</button>}
+                  {!showCc && <Glassify><button onClick={() => setShowCc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)', padding: '4px 0' }}>抄送</button></Glassify>}
+                  {!showBcc && <Glassify><button onClick={() => setShowBcc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)', padding: '4px 0' }}>密送</button></Glassify>}
                 </div>
               </div>
 
@@ -340,7 +341,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                   <div style={{ display: 'flex', alignItems: 'center', height: 38, borderRadius: 8, padding: '0 12px', backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)' }}>
                     <input value={cc} onChange={e => setCc(e.target.value)} placeholder="输入邮箱地址..."
                       style={{ flex: 1, minWidth: 0, outline: 'none', backgroundColor: 'transparent', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }} />
-                    <button onClick={() => setShowCc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button>
+                    <Glassify><button onClick={() => setShowCc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button></Glassify>
                   </div>
                 </div>
               )}
@@ -351,7 +352,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                   <div style={{ display: 'flex', alignItems: 'center', height: 38, borderRadius: 8, padding: '0 12px', backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)' }}>
                     <input value={bcc} onChange={e => setBcc(e.target.value)} placeholder="输入邮箱地址..."
                       style={{ flex: 1, minWidth: 0, outline: 'none', backgroundColor: 'transparent', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }} />
-                    <button onClick={() => setShowBcc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button>
+                    <Glassify><button onClick={() => setShowBcc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button></Glassify>
                   </div>
                 </div>
               )}
@@ -385,7 +386,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                       <Paperclip style={{ width: 14, height: 14, color: 'var(--color-text-muted)' }} />
                       <span style={{ maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }}>{att.name}</span>
                       <span style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>({(att.size / 1024).toFixed(0)}KB)</span>
-                      <button onClick={() => removeAttachment(i)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 14, height: 14, color: 'var(--color-text-muted)' }} /></button>
+                      <Glassify><button onClick={() => removeAttachment(i)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 14, height: 14, color: 'var(--color-text-muted)' }} /></button></Glassify>
                     </div>
                   ))}
                 </div>
@@ -397,7 +398,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 12, flexShrink: 0 }}>
                 <span style={{ width: 60, flexShrink: 0, fontSize: 13, fontWeight: 600, color: 'var(--color-text-secondary)', fontFamily: 'var(--font-family-cn)' }}>发件人</span>
                 <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
-                  <button
+                  <Glassify><button
                     style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', height: 38, borderRadius: 8, padding: '0 14px', backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)', cursor: 'pointer', transition: 'border-color var(--transition-base)' }}
                     onClick={() => setShowSenderPicker(v => !v)}
                   >
@@ -410,7 +411,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                     {accounts.length > 1 && (
                       <ChevronDown style={{ width: 16, height: 16, flexShrink: 0, color: 'var(--color-text-muted)', transform: showSenderPicker ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                     )}
-                  </button>
+                  </button></Glassify>
                   {showSenderPicker && accounts.length > 1 && (
                     <div style={{ position: 'absolute', zIndex: 9999, top: '100%', left: 0, marginTop: 4, borderRadius: 12, overflow: 'hidden', backgroundColor: 'var(--color-bg-white)', border: '0.6px solid var(--color-border)', boxShadow: 'var(--shadow-lg), 0 0 0 0.6px rgba(var(--tech-cyan-rgb), 0.12)', minWidth: 240 }}>
                       {accounts.map(account => (
@@ -437,8 +438,8 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                   <ContactPicker value={to} onSelect={emails => setTo(emails.join(', '))} accountId={accountId} />
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                  {!showCc && <button onClick={() => setShowCc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)' }}>抄送</button>}
-                  {!showBcc && <button onClick={() => setShowBcc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)' }}>密送</button>}
+                  {!showCc && <Glassify><button onClick={() => setShowCc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)' }}>抄送</button></Glassify>}
+                  {!showBcc && <Glassify><button onClick={() => setShowBcc(true)} style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-info)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)' }}>密送</button></Glassify>}
                 </div>
               </div>
 
@@ -449,7 +450,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                   <div style={{ display: 'flex', alignItems: 'center', height: 38, borderRadius: 8, flex: 1, padding: '0 14px', backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)' }}>
                     <input value={cc} onChange={e => setCc(e.target.value)} placeholder="输入邮箱地址..."
                       style={{ flex: 1, minWidth: 0, outline: 'none', fontSize: 13, backgroundColor: 'transparent', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }} />
-                    <button onClick={() => setShowCc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button>
+                    <Glassify><button onClick={() => setShowCc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button></Glassify>
                   </div>
                 </div>
               )}
@@ -461,7 +462,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                   <div style={{ display: 'flex', alignItems: 'center', height: 38, borderRadius: 8, flex: 1, padding: '0 14px', backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)' }}>
                     <input value={bcc} onChange={e => setBcc(e.target.value)} placeholder="输入邮箱地址..."
                       style={{ flex: 1, minWidth: 0, outline: 'none', fontSize: 13, backgroundColor: 'transparent', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }} />
-                    <button onClick={() => setShowBcc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button>
+                    <Glassify><button onClick={() => setShowBcc(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /></button></Glassify>
                   </div>
                 </div>
               )}
@@ -492,7 +493,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
                       <Paperclip style={{ width: 14, height: 14, color: 'var(--color-text-muted)' }} />
                       <span style={{ maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }}>{att.name}</span>
                       <span style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>({(att.size / 1024).toFixed(0)}KB)</span>
-                      <button onClick={() => removeAttachment(i)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 14, height: 14, color: 'var(--color-text-muted)' }} /></button>
+                      <Glassify><button onClick={() => removeAttachment(i)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}><X style={{ width: 14, height: 14, color: 'var(--color-text-muted)' }} /></button></Glassify>
                     </div>
                   ))}
                 </div>
@@ -515,7 +516,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
             {!isMobile && <span style={{ fontSize: 12, color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-cn)' }}>最大 50MB，支持拖拽上传</span>}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexBasis: isMobile ? '100%' : undefined }}>
-            <button onClick={() => setScheduleAt(scheduleAt ? '' : (() => {
+            <Glassify><button onClick={() => setScheduleAt(scheduleAt ? '' : (() => {
               // 用本地时间（非 UTC 日期）+1 小时作为默认值，避免跨时区时得到过去时间导致立即发送
               const t = new Date(Date.now() + 60 * 60 * 1000)
               const p = (n: number) => String(n).padStart(2, '0')
@@ -525,21 +526,21 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
               <Clock style={{ width: 16, height: 16, flexShrink: 0 }} />
               <span style={{ fontSize: 12, fontWeight: 500 }}>{scheduleAt ? '取消定时' : '定时发送'}</span>
               <ChevronDown style={{ width: 12, height: 12, flexShrink: 0, color: 'var(--color-text-muted)' }} />
-            </button>
+            </button></Glassify>
             {lastAutoSaveTime && !isMobile && (
               <span style={{ fontSize: 11, display: 'flex', alignItems: 'center', gap: 4, color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-cn)' }}>
                 <span style={{ width: 6, height: 6, borderRadius: 9999, backgroundColor: autoSaving ? 'var(--color-warning)' : 'var(--color-success)', display: 'inline-block' }} />
                 自动保存 {lastAutoSaveTime.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}
               </span>
             )}
-            <button onClick={handleSaveDraft} disabled={savingDraft}
+            <Glassify><button onClick={handleSaveDraft} disabled={savingDraft}
               style={{ display: 'flex', alignItems: 'center', justifyContent: isMobile ? 'center' : undefined, gap: 6, height: 36, padding: '0 14px', borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: 'pointer', backgroundColor: 'var(--color-bg-secondary)', color: 'var(--color-text-secondary)', border: '0.6px solid var(--color-border)', opacity: savingDraft ? 0.5 : 1, whiteSpace: 'nowrap', flex: isMobile ? '1 1 auto' : undefined, fontFamily: 'var(--font-family-cn)' }}>
               <Paperclip style={{ width: 16, height: 16, flexShrink: 0 }} /> {savingDraft ? '保存中...' : '存草稿'}
-            </button>
-            <button onClick={handleSend} disabled={sending}
+            </button></Glassify>
+            <Glassify><button onClick={handleSend} disabled={sending}
               style={{ display: 'flex', alignItems: 'center', justifyContent: isMobile ? 'center' : undefined, gap: 6, height: 36, padding: '0 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', border: 'none', opacity: sending ? 0.5 : 1, whiteSpace: 'nowrap', flex: isMobile ? '1 1 auto' : undefined, fontFamily: 'var(--font-display)', boxShadow: '0 4px 18px rgba(var(--tech-cyan-rgb), 0.25)' }}>
               <Send style={{ width: 16, height: 16, flexShrink: 0 }} /> {sending ? '发送中...' : '发送'}
-            </button>
+            </button></Glassify>
           </div>
         </div>
 
@@ -547,7 +548,7 @@ export function ComposeModal({ open, onClose, params }: { open: boolean; onClose
         {scheduleAt && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: isMobile ? '10px 12px' : '12px 24px', paddingBottom: isMobile ? 'calc(10px + env(safe-area-inset-bottom))' : 12, borderTop: '1px solid var(--color-border-soft)' }}>
             <DateTimePicker value={scheduleAt} onChange={setScheduleAt} />
-            <button onClick={() => setScheduleAt('')} style={{ fontSize: 12, color: 'var(--color-text-muted)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)' }}>取消定时</button>
+            <Glassify><button onClick={() => setScheduleAt('')} style={{ fontSize: 12, color: 'var(--color-text-muted)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-family-cn)' }}>取消定时</button></Glassify>
           </div>
         )}
         <DeleteConfirm

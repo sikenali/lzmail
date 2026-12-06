@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { useSSE } from '@/hooks/useSSE'
@@ -396,7 +397,7 @@ const handleCreate = async () => {
               {PROVIDER_CHIPS.map(({ key, label }) => {
                 const active = key === provider
                 return (
-                  <button
+                  <Glassify key={key}><button
                     key={key}
                     type="button"
                     aria-pressed={active}
@@ -437,7 +438,7 @@ const handleCreate = async () => {
                     <ProviderMark provider={key} size={22} />
                     <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
                     {!isMobile && active && <Check style={{ width: 13, height: 13, flexShrink: 0 }} />}
-                  </button>
+                  </button></Glassify>
                 )
               })}
 
@@ -458,7 +459,7 @@ const handleCreate = async () => {
                   const isSyncing = state === 'syncing'
                   const progressPct = prog && prog.total ? Math.min(100, Math.round((prog.processed || 0) / prog.total * 100)) : 0
                   return (
-                    <button
+                    <Glassify key={a.id}><button
                       key={a.id}
                       onClick={() => handleSelectAccount(a)}
                       style={{
@@ -492,7 +493,7 @@ const handleCreate = async () => {
                       {!isMobile && (
                         <div style={{ width: 6, height: 6, borderRadius: 9999, backgroundColor: syncState.dotColor, flexShrink: 0, animation: isSyncing ? 'pulse 1.5s ease infinite' : 'none' }}></div>
                       )}
-                    </button>
+                    </button></Glassify>
                   )
                 })
               )}
@@ -548,9 +549,9 @@ const handleCreate = async () => {
                         <div style={{ position: 'relative' }}>
                           <input type={showPassword ? 'text' : 'password'} placeholder={isEditing ? '留空则不修改密码' : (activeProvider ? `密码：${activeProvider.passwordTip}` : '密码 / 授权码')} value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
                             className="h-9 px-3 rounded-lg outline-none text-sm w-full" style={{ backgroundColor: 'var(--color-bg-white)', border: '0.6px solid var(--color-border)', color: 'var(--color-text-primary)', paddingRight: 36, fontFamily: 'var(--font-family-cn)', boxSizing: 'border-box' }} />
-                          <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 6, border: 'none', backgroundColor: 'transparent', cursor: 'pointer' }} aria-label={showPassword ? '隐藏密码' : '显示密码'}>
+                          <Glassify><button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 6, border: 'none', backgroundColor: 'transparent', cursor: 'pointer' }} aria-label={showPassword ? '隐藏密码' : '显示密码'}>
                             {showPassword ? <EyeOff style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} /> : <Eye style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} />}
-                          </button>
+                          </button></Glassify>
                         </div>
                       </div>
                     )}
@@ -561,11 +562,11 @@ const handleCreate = async () => {
                      </div>
                    )}
                    {(provider === 'gmail' || provider === 'outlook') && !isEditing && (
-                     <button type="button" onClick={() => handleOAuthLogin(provider as Exclude<ProviderKey, 'auto' | 'other'>)}
+                     <Glassify><button type="button" onClick={() => handleOAuthLogin(provider as Exclude<ProviderKey, 'auto' | 'other'>)}
                        style={{ display: 'flex', alignItems: 'center', gap: 6, height: 36, padding: '0 12px', borderRadius: 8, fontSize: 12, fontWeight: 500, border: '0.6px solid var(--color-border)', color: 'var(--color-text-muted)', backgroundColor: 'var(--color-bg-white)', cursor: 'pointer' }}>
                        <svg style={{ width: 14, height: 14 }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                        OAuth 授权
-                     </button>
+                     </button></Glassify>
                    )}
                  </div>
                  {activeProvider && (
@@ -579,13 +580,13 @@ const handleCreate = async () => {
                    <label htmlFor="idle" style={{ fontSize: 12, color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-cn)', cursor: 'pointer' }}>启用 IMAP IDLE（实时推送）</label>
                  </div>
                  <div style={{ display: 'flex', gap: 8, marginTop: 16, justifyContent: 'flex-end' }}>
-                   <button onClick={() => { resetForm(); setSelectedId(null) }} style={{ padding: '0 16px', height: 40, borderRadius: 8, fontSize: 13, cursor: 'pointer', backgroundColor: 'var(--color-bg-white)', border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', fontFamily: 'var(--font-family-cn)' }}>
+                   <Glassify><button onClick={() => { resetForm(); setSelectedId(null) }} style={{ padding: '0 16px', height: 40, borderRadius: 8, fontSize: 13, cursor: 'pointer', backgroundColor: 'var(--color-bg-white)', border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', fontFamily: 'var(--font-family-cn)' }}>
                      重置
-                   </button>
-                   <button onClick={isEditing ? handleSaveEdit : handleCreate} disabled={saving}
+                   </button></Glassify>
+                   <Glassify><button onClick={isEditing ? handleSaveEdit : handleCreate} disabled={saving}
                      style={{ padding: '0 16px', height: 40, backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', border: 'none', opacity: saving ? 0.5 : 1, fontFamily: 'var(--font-display)', boxShadow: '0 4px 18px rgba(var(--tech-cyan-rgb), 0.25)' }}>
                      {saving ? '保存中...' : (isEditing ? '保存修改' : '保存账号')}
-                   </button>
+                   </button></Glassify>
                  </div>
                </div>
 
@@ -612,16 +613,16 @@ const handleCreate = async () => {
                      ))}
                    </div>
                    <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-                     <button onClick={() => api.sync.account(selectedAccount.id).then(() => toast.success('同步已启动')).catch(e => toast.error(e.message || '同步失败'))}
+                     <Glassify><button onClick={() => api.sync.account(selectedAccount.id).then(() => toast.success('同步已启动')).catch(e => toast.error(e.message || '同步失败'))}
                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', height: 36, borderRadius: 8, fontSize: 13, cursor: 'pointer', backgroundColor: 'var(--color-bg-white)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-cn)' }}>
                        <RefreshCw style={{ width: 14, height: 14 }} />
                        立即同步
-                     </button>
-                     <button onClick={() => handleDelete(selectedAccount.id)}
+                     </button></Glassify>
+                     <Glassify><button onClick={() => handleDelete(selectedAccount.id)}
                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', height: 36, borderRadius: 8, fontSize: 13, cursor: 'pointer', backgroundColor: 'var(--color-error-soft)', border: '0.6px solid color-mix(in srgb, var(--color-error) 30%, transparent)', color: 'var(--color-error)', fontFamily: 'var(--font-display)' }}>
                        <Trash2 style={{ width: 14, height: 14 }} />
                        删除账号
-                     </button>
+                     </button></Glassify>
                    </div>
                  </div>
                )}

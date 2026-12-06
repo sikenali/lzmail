@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
@@ -207,7 +208,7 @@ export default function ContactPicker({
                 style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.08)', color: 'var(--color-text-secondary)' }}
               >
                 {email}
-                <button
+                <Glassify><button
                   onClick={e => { e.stopPropagation(); setManualEmails(prev => prev.filter(x => x !== email)) }}
                   className="w-3.5 h-3.5 rounded-full flex items-center justify-center hover:bg-[rgba(0,212,170,0.12)]"
                   style={{ color: 'var(--color-text-muted)' }}
@@ -215,7 +216,7 @@ export default function ContactPicker({
                   <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
-                </button>
+                </button></Glassify>
               </span>
             ))}
             {[...selected].map(id => {
@@ -228,7 +229,7 @@ export default function ContactPicker({
                   style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.08)', color: 'var(--color-text-secondary)' }}
                 >
                   {c.email}
-                  <button
+                  <Glassify><button
                     onClick={e => { e.stopPropagation(); toggleSelect(c) }}
                     className="w-3.5 h-3.5 rounded-full flex items-center justify-center hover:bg-[rgba(0,212,170,0.12)]"
                     style={{ color: 'var(--color-text-muted)' }}
@@ -236,7 +237,7 @@ export default function ContactPicker({
                     <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
                     </svg>
-                  </button>
+                  </button></Glassify>
                 </span>
               )
             })}
@@ -255,14 +256,14 @@ export default function ContactPicker({
           onClick={e => e.stopPropagation()}
         />
         <Tooltip text="选择联系人">
-          <button
+          <Glassify><button
             onClick={e => { e.stopPropagation(); setOpen(true) }}
             className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-[rgba(var(--tech-cyan-rgb), 0.08)]"
             style={{ color: 'var(--foreground-secondary)' }}
             aria-label="选择联系人"
           >
             <Plus className="w-4 h-4" />
-          </button>
+          </button></Glassify>
         </Tooltip>
       </div>
 
@@ -387,13 +388,13 @@ export default function ContactPicker({
               <span className="text-[12px]" style={{ color: 'var(--muted-foreground)' }}>
                 已选 {selectedCount} 位
               </span>
-              <button
+              <Glassify><button
                 className="px-4 h-[30px] rounded-[8px] text-[13px] font-medium transition-opacity hover:opacity-85"
                 style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', fontFamily: 'var(--font-display)', boxShadow: '0 4px 16px rgba(var(--tech-cyan-rgb), 0.25)' }}
                 onClick={handleConfirm}
               >
                 确认
-              </button>
+              </button></Glassify>
             </div>
           )}
         </div>

@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useCallback } from 'react'
 import { api } from '@/lib/api'
@@ -54,7 +55,7 @@ export function Sidebar() {
     <aside className="sidebar" style={{ width: 64, flexShrink: 0, display: 'flex', flexDirection: 'column', backgroundColor: 'rgba(var(--bg-rgb), 0.88)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRight: '0.6px solid var(--color-border-soft)' }}>
       {/* Logo */}
       <div style={{ flex: '0 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px 0 12px' }}>
-        <button
+        <Glassify><button
           title="首页"
           onClick={() => router.push('/')}
           style={{
@@ -68,7 +69,7 @@ export function Sidebar() {
           onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'transparent')}
         >
           <img src="/logo.png" alt="懒猫微邮" style={{ width: 22, height: 22, display: 'block', opacity: 0.9 }} />
-        </button>
+        </button></Glassify>
       </div>
 
       {/* Nav items — rail style */}
@@ -77,7 +78,7 @@ export function Sidebar() {
           const active = isActive(item.href, pathname, searchParams)
           const unreadBadge = item.href === '/mail?folder=INBOX' && inboxUnread > 0
           return (
-            <button
+            <Glassify key={item.href}><button
               key={item.href}
               onClick={() => handleClick(item.href)}
               title={item.label}
@@ -113,7 +114,7 @@ export function Sidebar() {
                   {inboxUnread > 99 ? '99+' : inboxUnread}
                 </span>
               )}
-            </button>
+            </button></Glassify>
           )
         })}
       </nav>

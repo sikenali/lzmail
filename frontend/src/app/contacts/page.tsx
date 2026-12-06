@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { AppShell } from '@/components/layout/AppShell'
@@ -182,12 +183,12 @@ export default function ContactsPage() {
                 style={{ backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)', color: 'var(--foreground)' }}
               />
               {searchQ && (
-                <button onClick={() => handleSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2" style={{ color: 'var(--color-text-muted)' }}>
+                <Glassify><button onClick={() => handleSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2" style={{ color: 'var(--color-text-muted)' }}>
                   <X className="w-3.5 h-3.5" />
-                </button>
+                </button></Glassify>
               )}
             </div>
-            <button
+            <Glassify><button
               onClick={openCreate}
               disabled={accounts.length === 0}
               title={accounts.length === 0 ? '请先在「账号管理」中添加邮箱账号' : undefined}
@@ -196,7 +197,7 @@ export default function ContactsPage() {
             >
               <UserAdd className="w-4 h-4" />
               添加联系人
-            </button>
+            </button></Glassify>
           </div>
         </div>
 
@@ -233,7 +234,7 @@ export default function ContactsPage() {
                         <span className="type-title">{c.name || '(无名)'}</span>
                         <span className="type-desc">{c.email || c.phone || '—'}</span>
                       </span>
-                      <button
+                      <Glassify><button
                         disabled={!c.email}
                         onClick={() => { if (!c.email) return; router.push(`/compose?to=${encodeURIComponent(c.email)}`) }}
                         className="check-badge active"
@@ -242,7 +243,7 @@ export default function ContactsPage() {
                         title="发邮件"
                       >
                         <Send className="w-3 h-3" />
-                      </button>
+                      </button></Glassify>
                     </div>
                   )
                 })}
@@ -258,14 +259,14 @@ export default function ContactsPage() {
                   <span className="title-text">{searchQ ? `搜索 "${searchQ}"` : '全部联系人'}</span>
                   <span className="title-desc">{total} 人</span>
                 </div>
-                <button
+                <Glassify><button
                   onClick={() => setSortAsc(a => !a)}
                   className="soft-action"
                   style={{ height: 32, padding: '0 10px', fontSize: 12 }}
                 >
                   {sortAsc ? '按名称' : '按名称↓'}
                   <ArrowUpDown className="w-3.5 h-3.5" />
-                </button>
+                </button></Glassify>
               </div>
 
               <div style={{ minWidth: isMobile ? undefined : 980, marginTop: 12 }}>
@@ -313,7 +314,7 @@ export default function ContactsPage() {
                         </div>
                         <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
                           <Tooltip text={c.email ? "发邮件" : "该联系人无邮箱地址"}>
-                            <button
+                            <Glassify><button
                               disabled={!c.email}
                               onClick={() => { if (!c.email) return; router.push(`/compose?to=${encodeURIComponent(c.email)}`) }}
                               className="flex items-center justify-center"
@@ -321,17 +322,17 @@ export default function ContactsPage() {
                               aria-label="发邮件"
                             >
                               <MailIcon className="w-4 h-4" style={{ color: s.text }} />
-                            </button>
+                            </button></Glassify>
                           </Tooltip>
                           <Tooltip text="更多">
-                            <button
+                            <Glassify><button
                               onClick={() => setMenuId(menuId === c.id ? null : c.id)}
                               className="flex items-center justify-center"
                               style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: 'var(--muted)' }}
                               aria-label="更多"
                             >
                               <MoreHorizontal className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} />
-                            </button>
+                            </button></Glassify>
                           </Tooltip>
                         </div>
                       </div>
@@ -354,7 +355,7 @@ export default function ContactsPage() {
                       </div>
                       <div className="flex items-center gap-2" style={{ width: 132, flexShrink: 0 }}>
                         <Tooltip text={c.email ? "发邮件" : "该联系人无邮箱地址"}>
-                          <button
+                          <Glassify><button
                             disabled={!c.email}
                             onClick={() => { if (!c.email) return; router.push(`/compose?to=${encodeURIComponent(c.email)}`) }}
                             className="flex items-center justify-center"
@@ -362,17 +363,17 @@ export default function ContactsPage() {
                             aria-label="发邮件"
                           >
                             <MailIcon className="w-4 h-4" style={{ color: s.text }} />
-                          </button>
+                          </button></Glassify>
                         </Tooltip>
                         <Tooltip text="更多">
-                          <button
+                          <Glassify><button
                             onClick={() => setMenuId(menuId === c.id ? null : c.id)}
                             className="flex items-center justify-center"
                             style={{ width: density === 'compact' ? 28 : 32, height: density === 'compact' ? 28 : 32, borderRadius: 8, backgroundColor: 'var(--muted)' }}
                             aria-label="更多"
                           >
                             <MoreHorizontal className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} />
-                          </button>
+                          </button></Glassify>
                         </Tooltip>
                       </div>
                     </div>
@@ -381,20 +382,20 @@ export default function ContactsPage() {
                       <>
                         <div className="fixed inset-0 z-40" onClick={() => setMenuId(null)} />
                         <div className="absolute right-4 z-50 mt-1 rounded-[10px] py-1 shadow-lg" style={{ backgroundColor: 'var(--card)', border: '0.6px solid var(--color-border)', width: 120 }}>
-                          <button
+                          <Glassify><button
                             onClick={() => openEdit(c)}
                             className="flex items-center gap-2 w-full px-3 py-2 text-[13px] hover:bg-[var(--muted)]"
                             style={{ color: 'var(--foreground)' }}
                           >
                             <Edit className="w-3.5 h-3.5" /> 编辑
-                          </button>
-                          <button
+                          </button></Glassify>
+                          <Glassify><button
                             onClick={() => { setDeleteTarget(c); setMenuId(null) }}
                             className="flex items-center gap-2 w-full px-3 py-2 text-[13px] hover:bg-[var(--danger-bg)]"
                             style={{ color: 'var(--danger)' }}
                           >
                             <Trash2 className="w-3.5 h-3.5" /> 删除
-                          </button>
+                          </button></Glassify>
                         </div>
                       </>
                     )}
@@ -409,14 +410,14 @@ export default function ContactsPage() {
             <div className="flex items-center justify-between mt-5 pt-4" style={{ borderTop: '1px solid var(--card-border)', flexWrap: 'wrap', gap: 8 }}>
               <span style={{ fontSize: 13, color: 'var(--foreground-tertiary)' }}>共 {total} 条，第 {page + 1} / {totalPages} 页</span>
               <div className="flex items-center gap-2">
-                <button
+                <Glassify><button
                   onClick={() => setPage(p => Math.max(0, p - 1))}
                   disabled={page === 0}
                   className="flex items-center gap-1 h-8 px-3 rounded-[8px] text-[13px]"
                   style={{ backgroundColor: 'var(--muted)', color: page === 0 ? 'var(--muted-foreground)' : 'var(--foreground-secondary)', cursor: page === 0 ? 'default' : 'pointer', opacity: page === 0 ? 0.5 : 1 }}
                 >
                   <ChevronLeft className="w-3.5 h-3.5" /> 上一页
-                </button>
+                </button></Glassify>
                 {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                   let p: number
                   if (totalPages <= 5) {
@@ -429,24 +430,24 @@ export default function ContactsPage() {
                     p = page - 2 + i
                   }
                   return (
-                    <button
+                    <Glassify key={p}><button
                       key={p}
                       onClick={() => setPage(p)}
                       className="h-8 w-8 rounded-[8px] text-[13px] flex items-center justify-center"
                       style={{ backgroundColor: page === p ? 'var(--tech-cyan)' : 'var(--muted)', color: page === p ? 'var(--color-on-primary)' : 'var(--foreground-secondary)', fontFamily: 'var(--font-mono)' }}
                     >
                       {p + 1}
-                    </button>
+                    </button></Glassify>
                   )
                 })}
-                <button
+                <Glassify><button
                   onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
                   disabled={page >= totalPages - 1}
                   className="flex items-center gap-1 h-8 px-3 rounded-[8px] text-[13px]"
                   style={{ backgroundColor: 'var(--muted)', color: page >= totalPages - 1 ? 'var(--muted-foreground)' : 'var(--foreground-secondary)', cursor: page >= totalPages - 1 ? 'default' : 'pointer', opacity: page >= totalPages - 1 ? 0.5 : 1 }}
                 >
                   下一页 <ChevronRight className="w-3.5 h-3.5" />
-                </button>
+                </button></Glassify>
               </div>
             </div>
           )}

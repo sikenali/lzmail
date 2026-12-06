@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { useSettings, normalizeAccent } from '@/hooks/useSettings'
@@ -134,7 +135,7 @@ export function ThemeSettings() {
           {THEMES.map(theme => {
             const active = selectedTheme === theme.id
             return (
-              <button
+              <Glassify key={theme.id}><button
                 key={theme.id}
                 type="button"
                 className={`mode-card ${active ? 'active' : ''}`}
@@ -152,7 +153,7 @@ export function ThemeSettings() {
                 </span>
                 <span className="mode-name">{theme.name}</span>
                 <span className="mode-desc">{theme.desc}</span>
-              </button>
+              </button></Glassify>
             )
           })}
         </div>
@@ -165,7 +166,7 @@ export function ThemeSettings() {
           {ACCENTS.map(accent => {
             const active = selectedAccent === accent.value
             return (
-              <button
+              <Glassify key={accent.key}><button
                 key={accent.key}
                 type="button"
                 className="accent-item"
@@ -176,7 +177,7 @@ export function ThemeSettings() {
                   {active && <Check className="w-5 h-5" style={{ color: accent.color === '#FFB347' ? '#0A1628' : '#FFFFFF' }} />}
                 </span>
                 <span className={`accent-name ${active ? 'active' : ''}`}>{accent.name}</span>
-              </button>
+              </button></Glassify>
             )
           })}
         </div>
@@ -189,7 +190,7 @@ export function ThemeSettings() {
           {LAYOUTS.map(lay => {
             const active = selectedLayout === lay.id
             return (
-              <button
+              <Glassify key={lay.id}><button
                 key={lay.id}
                 type="button"
                 className={`layout-card ${active ? 'active' : ''}`}
@@ -226,7 +227,7 @@ export function ThemeSettings() {
                 )}
                 <span className="layout-name">{lay.name}</span>
                 <span className="layout-desc">{lay.desc}</span>
-              </button>
+              </button></Glassify>
             )
           })}
         </div>

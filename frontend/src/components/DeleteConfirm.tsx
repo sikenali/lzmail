@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useState } from 'react'
 import { AlertTriangle } from '@/lib/icons'
 
@@ -43,22 +44,22 @@ export function DeleteConfirm({ open, title = '确认删除', message = '确定�
           </div>
         </div>
         <div className="flex justify-end gap-2 mt-5">
-          <button
+          <Glassify><button
             onClick={onCancel}
             disabled={confirming}
             className="px-4 h-9 rounded-lg text-[13px] font-medium transition-colors disabled:opacity-50"
             style={{ border: '0.6px solid var(--color-border)', color: 'var(--foreground-tertiary)', backgroundColor: 'transparent' }}
           >
             取消
-          </button>
-          <button
+          </button></Glassify>
+          <Glassify><button
             onClick={handleConfirm}
             disabled={confirming}
             className="px-4 h-9 rounded-lg text-[13px] font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-50"
             style={{ backgroundColor: 'var(--danger)' }}
           >
             {confirming ? '处理中...' : confirmText}
-          </button>
+          </button></Glassify>
         </div>
       </div>
     </div>

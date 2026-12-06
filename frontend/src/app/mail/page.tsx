@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { Suspense, useEffect, useState, useCallback, useRef, useMemo } from 'react'
 import { AppShell } from '@/components/layout/AppShell'
 import { MailItem } from '@/components/mail/MailItem'
@@ -616,23 +617,23 @@ function MailPageInner() {
     if (!detail) return null
     return (
       <div className="relative">
-        <button onClick={() => setMoreOpen(v => !v)} className="w-9 h-9 flex items-center justify-center rounded-[8px] hover:bg-[rgba(0,212,170,0.08)] transition-colors" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}>
+        <Glassify><button onClick={() => setMoreOpen(v => !v)} className="w-9 h-9 flex items-center justify-center rounded-[8px] hover:bg-[rgba(0,212,170,0.08)] transition-colors" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}>
           <i className="ri-more-2-line w-5 h-5" style={{ color: 'var(--foreground-secondary)' }}></i>
-        </button>
+        </button></Glassify>
         {moreOpen && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setMoreOpen(false)} />
             <div className="absolute right-0 top-full z-50 mt-1 rounded-[10px] py-1 shadow-lg w-40" style={{ backgroundColor: 'var(--card)', border: '0.6px solid var(--color-border)' }}>
-              <button onClick={() => { setMoreOpen(false); handleDeleteRequest() }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
+              <Glassify><button onClick={() => { setMoreOpen(false); handleDeleteRequest() }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
                 <i className="ri-delete-bin-line w-4 h-4"></i> 删除
-              </button>
-              <button onClick={() => { setMoreOpen(false); handleReplyAll() }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
+              </button></Glassify>
+              <Glassify><button onClick={() => { setMoreOpen(false); handleReplyAll() }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
                 <i className="ri-reply-line w-4 h-4"></i> 回复全部
-              </button>
-              <button onClick={() => { setMoreOpen(false); handleMarkAllRead() }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
+              </button></Glassify>
+              <Glassify><button onClick={() => { setMoreOpen(false); handleMarkAllRead() }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
                 <i className="ri-mail-check-line w-4 h-4"></i> 全部已读
-              </button>
-              <button onClick={() => {
+              </button></Glassify>
+              <Glassify><button onClick={() => {
                 setMoreOpen(false)
                 if (!selectedId) return
                       const newStarred = !detail.email.is_starred
@@ -649,10 +650,10 @@ function MailPageInner() {
               }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
                 <i className={`ri-star${detail.email.is_starred ? '-fill' : '-line'} w-4 h-4`} style={{ color: detail.email.is_starred ? 'var(--gold)' : 'var(--foreground-secondary)' }}></i>
                 {detail.email.is_starred ? '取消标星' : '标星'}
-              </button>
-              <button onClick={() => { setMoreOpen(false); setFolderMoveOpen(v => !v) }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
+              </button></Glassify>
+              <Glassify><button onClick={() => { setMoreOpen(false); setFolderMoveOpen(v => !v) }} className="w-full px-3 py-2.5 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)] flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
                 <i className="ri-folder-transfer-line w-4 h-4"></i> 移动到
-              </button>
+              </button></Glassify>
                       </div>
                     </>
                   )}
@@ -676,9 +677,9 @@ function MailPageInner() {
           {/* Mobile top bar when in detail view */}
           {mobileView === 'detail' && (
             <div className="flex items-center h-12 px-4 shrink-0 md:hidden border-b" style={{ backgroundColor: 'var(--background)', borderBottom: '0.6px solid var(--color-border)' }}>
-              <button onClick={() => setMobileView('list')} className="flex items-center gap-1 text-sm font-medium active:opacity-60" style={{ color: 'var(--primary)' }}>
+              <Glassify><button onClick={() => setMobileView('list')} className="flex items-center gap-1 text-sm font-medium active:opacity-60" style={{ color: 'var(--primary)' }}>
                 <i className="ri-arrow-left-s-line w-5 h-5"></i> 返回
-              </button>
+              </button></Glassify>
               <span className="flex-1 text-center text-sm font-semibold truncate px-4" style={{ color: 'var(--foreground)' }}>
                 {filterTabs.find(t => t.value === folder)?.label || folderLabelMap[folder] || '收件箱'}
               </span>
@@ -696,9 +697,9 @@ function MailPageInner() {
               <span className="title-desc">共 {totalCount || emails.length} 封</span>
               <div className="panel-actions">
                 <Tooltip text="刷新" side="bottom">
-                  <button onClick={handleRefresh} disabled={storeEmpty === true} className="flex items-center justify-center rounded-[8px] transition-all duration-200 hover:opacity-80 disabled:cursor-not-allowed" style={{ width: 32, height: 32, backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)', opacity: storeEmpty ? 0.35 : 1 }}>
+                  <Glassify><button onClick={handleRefresh} disabled={storeEmpty === true} className="flex items-center justify-center rounded-[8px] transition-all duration-200 hover:opacity-80 disabled:cursor-not-allowed" style={{ width: 32, height: 32, backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)', opacity: storeEmpty ? 0.35 : 1 }}>
                     <RefreshCw className={`w-4 h-4 ${(firstLoad && loading) || syncing ? 'animate-spin' : ''}`} style={{ color: 'var(--foreground-secondary)', opacity: storeEmpty ? 0.5 : 1, animationDuration: '0.8s' }} />
-                  </button>
+                  </button></Glassify>
                 </Tooltip>
               </div>
             </div>
@@ -721,9 +722,9 @@ function MailPageInner() {
                       style={{ backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)', color: 'var(--foreground)', fontFamily: 'var(--font-family-cn)', transition: 'border-color var(--t-fast) ease, box-shadow var(--t-fast) ease' }}
                       placeholder="搜索邮件..." />
                     {searchQ && (
-                      <button onClick={() => setSearchQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 flex items-center justify-center rounded-full" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)', color: 'var(--foreground-secondary)' }}>
+                      <Glassify><button onClick={() => setSearchQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 flex items-center justify-center rounded-full" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)', color: 'var(--foreground-secondary)' }}>
                         <i className="ri-close-line w-3 h-3"></i>
-                      </button>
+                      </button></Glassify>
                     )}
                  </div>
                </form>
@@ -758,12 +759,12 @@ function MailPageInner() {
               ))
             )}
             {hasMore && emails.length > 0 && !loadingMore && (
-              <button onClick={loadMore}
+              <Glassify><button onClick={loadMore}
                 className="w-full flex items-center justify-center gap-2 py-3 text-xs font-medium transition-opacity hover:opacity-80"
                 style={{ color: 'var(--primary)', backgroundColor: 'var(--card)' }}
               >
                 加载更多
-              </button>
+              </button></Glassify>
             )}
             {loadingMore && (
               <div className="flex items-center justify-center py-4 text-xs" style={{ color: 'var(--muted-foreground)' }}>加载更多...</div>
@@ -780,10 +781,10 @@ function MailPageInner() {
                 已选择 {selectAllChecked ? `全部 ${totalCount} 封` : `${selectedIds.size} 封`}
               </span>
               <div className="flex items-center gap-1 ml-auto">
-                <Tooltip text="标记已读"><button onClick={() => handleBulk('mark_read')} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><MailCheck className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                <Tooltip text="标记未读"><button onClick={() => handleBulk('mark_unread')} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><Mail className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                <Tooltip text="移动到"><button onClick={() => setFolderMoveOpen(true)} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><FolderMove className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                <Tooltip text="删除"><button onClick={handleDeleteRequest} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><Trash2 className="w-4 h-4" style={{ color: 'var(--danger)' }} /></button></Tooltip>
+                <Tooltip text="标记已读"><Glassify><button onClick={() => handleBulk('mark_read')} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><MailCheck className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                <Tooltip text="标记未读"><Glassify><button onClick={() => handleBulk('mark_unread')} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><Mail className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                <Tooltip text="移动到"><Glassify><button onClick={() => setFolderMoveOpen(true)} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><FolderMove className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                <Tooltip text="删除"><Glassify><button onClick={handleDeleteRequest} className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[rgba(0,212,170,0.08)] transition-colors"><Trash2 className="w-4 h-4" style={{ color: 'var(--danger)' }} /></button></Glassify></Tooltip>
               </div>
             </div>
           )}
@@ -795,9 +796,9 @@ function MailPageInner() {
             <div className="max-w-[820px] mx-auto px-4 py-4 md:px-8 md:py-6 space-y-6 pb-28 md:pb-6">
               {/* Mobile top action bar */}
               <div className="flex items-center justify-between px-0 py-3 border-b md:hidden" style={{ borderColor: 'var(--card-border)', paddingTop: 'calc(12px + env(safe-area-inset-top))' }}>
-                <button onClick={() => setMobileView('list')} className="flex items-center gap-1 text-sm font-medium" style={{ color: 'var(--primary)' }}>
+                <Glassify><button onClick={() => setMobileView('list')} className="flex items-center gap-1 text-sm font-medium" style={{ color: 'var(--primary)' }}>
                   <i className="ri-arrow-left-s-line w-5 h-5"></i> 返回
-                </button>
+                </button></Glassify>
                 <span className="text-sm font-semibold truncate flex-1 px-2" style={{ color: 'var(--foreground)' }}>
                   {detail.email.subject ? detail.email.subject.substring(0, 20) + (detail.email.subject.length > 20 ? '...' : '') : '(无主题)'}
                 </span>
@@ -822,12 +823,12 @@ function MailPageInner() {
               <div className="hidden md:flex items-center justify-between px-6 py-4" style={{ background: 'var(--color-bg-secondary)', borderRadius: 'var(--radius-sm)' }}>
                 <div className="flex items-center gap-4">
 <div className="flex items-center gap-1">
-                  <Tooltip text="删除"><button onClick={handleDeleteRequest} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Trash2 className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                  <Tooltip text="回复"><button onClick={handleReply} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Reply className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                  <Tooltip text="回复全部"><button onClick={handleReplyAll} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Reply className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                  <Tooltip text="转发"><button onClick={handleForward} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Forward className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                   <Tooltip text="全部已读"><button onClick={handleMarkAllRead} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><MailCheck className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                   <Tooltip text={detail.email.is_starred ? '取消标星' : '标星'}><button onClick={async () => {
+                  <Tooltip text="删除"><Glassify><button onClick={handleDeleteRequest} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Trash2 className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                  <Tooltip text="回复"><Glassify><button onClick={handleReply} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Reply className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                  <Tooltip text="回复全部"><Glassify><button onClick={handleReplyAll} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Reply className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                  <Tooltip text="转发"><Glassify><button onClick={handleForward} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Forward className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                   <Tooltip text="全部已读"><Glassify><button onClick={handleMarkAllRead} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><MailCheck className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                   <Tooltip text={detail.email.is_starred ? '取消标星' : '标星'}><Glassify><button onClick={async () => {
                      if (!selectedId) return
                      const newStarred = !detail.email.is_starred
                      setDetail(prev => prev ? { ...prev, email: { ...prev.email, is_starred: newStarred } } : prev)
@@ -842,13 +843,13 @@ function MailPageInner() {
                      }
                    }} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}>
                      <Star className="w-[18px] h-[18px]" style={{ color: detail.email.is_starred ? 'var(--gold)' : 'var(--foreground-secondary)', fill: detail.email.is_starred ? 'var(--gold)' : 'none' }} />
-                   </button></Tooltip>
+                   </button></Glassify></Tooltip>
                   </div>
                   <div className="w-px h-6 bg-[var(--card-border)]" />
                   <div className="flex items-center gap-1 relative">
-                  <Tooltip text="移动到"><button onClick={() => setFolderMoveOpen(o => !o)} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><FolderMove className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                  <Tooltip text={detail.email.is_read ? '标记未读' : '标记已读'}><button onClick={handleMarkRead} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Tags className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
-                  <Tooltip text="标签"><button onClick={() => setTagMgrOpen(o => !o)} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Tag className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Tooltip>
+                  <Tooltip text="移动到"><Glassify><button onClick={() => setFolderMoveOpen(o => !o)} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><FolderMove className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                  <Tooltip text={detail.email.is_read ? '标记未读' : '标记已读'}><Glassify><button onClick={handleMarkRead} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Tags className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
+                  <Tooltip text="标签"><Glassify><button onClick={() => setTagMgrOpen(o => !o)} className="w-9 h-9 flex items-center justify-center rounded-[8px] transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><Tag className="w-[18px] h-[18px]" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify></Tooltip>
                  {folderMoveOpen && (
                    <>
                      <div className="fixed inset-0 z-40" onClick={() => setFolderMoveOpen(false)} />
@@ -864,11 +865,11 @@ function MailPageInner() {
                            { value: 'Trash', label: '已删除' },
                            { value: 'SPAM', label: '垃圾邮件' },
                          ].map(f => (
-                         <button key={f.value} onClick={() => handleMove(f.value)}
+                         <Glassify key={f.value}><button key={f.value} onClick={() => handleMove(f.value)}
                            className="w-full px-3 py-2 text-left text-[13px] hover:bg-[rgba(0,212,170,0.08)]"
                            style={{ color: 'var(--foreground)' }}>
                            {f.label}
-                         </button>
+                         </button></Glassify>
                        ))}
                      </div>
                    </>
@@ -880,8 +881,8 @@ function MailPageInner() {
                    第 {selectedId ? (emails.findIndex(e => e.id === selectedId) + 1) : 0} 封，共 {totalCount || emails.length} 封
                  </span>
                  <div className="flex items-center gap-1">
-                   <button onClick={handlePrev} className="w-8 h-8 flex items-center justify-center rounded-full transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><ChevronUp className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button>
-                   <button onClick={handleNext} className="w-8 h-8 flex items-center justify-center rounded-full transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><ChevronDown className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button>
+                   <Glassify><button onClick={handlePrev} className="w-8 h-8 flex items-center justify-center rounded-full transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><ChevronUp className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify>
+                   <Glassify><button onClick={handleNext} className="w-8 h-8 flex items-center justify-center rounded-full transition-opacity hover:opacity-80" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)' }}><ChevronDown className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} /></button></Glassify>
                  </div>
                </div>
              </div>
@@ -891,7 +892,7 @@ function MailPageInner() {
                 <h1 className="text-[22px] leading-snug font-bold" style={{ color: 'var(--foreground)', fontFamily: 'var(--font-display)', letterSpacing: '-0.2px' }}>{detail.email.subject || '(无主题)'}</h1>
                 <div className="flex items-center gap-2 shrink-0 pt-1">
                     <Tooltip text={detail.email.is_starred ? '取消标星' : '标星'}>
-                    <button
+                    <Glassify><button
                       onClick={async () => {
                         if (!selectedId) return
                         const newStarred = !detail.email.is_starred
@@ -911,7 +912,7 @@ function MailPageInner() {
                       aria-label={detail.email.is_starred ? '取消标星' : '标星'}
                     >
                       <Star className="w-[18px] h-[18px]" style={{ color: detail.email.is_starred ? 'var(--gold)' : 'var(--foreground-secondary)', fill: detail.email.is_starred ? 'var(--gold)' : 'none' }} />
-                    </button>
+                    </button></Glassify>
                     </Tooltip>
                  </div>
               </div>
@@ -956,7 +957,7 @@ function MailPageInner() {
               {/* Reload body button */}
               {detail.email.body_preview && !detail.body_html && (
                 <div className="p-4 text-center" style={{ backgroundColor: 'var(--warning-bg)', border: '1px solid var(--warning)' }}>
-                  <button onClick={async () => {
+                  <Glassify><button onClick={async () => {
                     try {
                       const res = await api.mails.reextractBody(detail.email.id);
                       if (res?.body_html) setDetail(prev => prev ? { ...prev, body_html: res.body_html } : prev);
@@ -966,7 +967,7 @@ function MailPageInner() {
                     }
                   }} className="text-sm px-4 py-2 rounded bg-[var(--warning)] text-[var(--warning-foreground)]">
                     重新加载正文
-                  </button>
+                  </button></Glassify>
                 </div>
               )}
 
@@ -976,7 +977,7 @@ function MailPageInner() {
                   <div className="text-[14px] font-semibold mb-3" style={{ color: 'var(--foreground)' }}>附件（{detail.attachments.length}个）</div>
                   <div className="flex flex-wrap gap-2">
                     {detail.attachments.map((att, i) => (
-                      <button key={att.id} onClick={async () => {
+                      <Glassify key={att.id}><button key={att.id} onClick={async () => {
                         try {
                           const resp = await fetch(api.mails.attachmentUrl(detail.email.id, att.id))
                           if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
@@ -1009,7 +1010,7 @@ function MailPageInner() {
                           </span>
                         </span>
                         <Download className="w-4 h-4" style={{ color: 'var(--foreground-secondary)' }} />
-                      </button>
+                      </button></Glassify>
                     ))}
                   </div>
                 </div>
@@ -1022,23 +1023,23 @@ function MailPageInner() {
                 <div className="flex items-center justify-between mt-2 pt-3 border-t" style={{ borderColor: 'var(--border)' }}>
                     <span className="text-[11px]" style={{ color: 'var(--muted-foreground)' }}>输入内容后将自动带入邮件主题</span>
                     <Tooltip text="发送">
-                    <button onClick={handleReply} disabled={!replyText.trim() && !replyEditorRef.current?.getText().trim()}
+                    <Glassify><button onClick={handleReply} disabled={!replyText.trim() && !replyEditorRef.current?.getText().trim()}
                       className="flex items-center gap-2 px-4 h-9 rounded-lg font-medium transition-opacity hover:opacity-90 disabled:opacity-50"
                       style={{ backgroundColor: 'var(--primary)', color: 'var(--color-on-primary)' }}>
                       <Send className="w-4 h-4" /> 发送
-                    </button>
+                    </button></Glassify>
                     </Tooltip>
                 </div>
               </div>
 
               {/* Mobile bottom action bar - sits above PageFooter */}
               <div className="fixed bottom-[58px] left-0 right-0 z-40 flex items-center gap-2 md:hidden" style={{ backgroundColor: 'var(--card)', borderTop: '0.6px solid var(--color-border)', height: '48px', padding: '0 16px', boxSizing: 'border-box' }}>
-                <button onClick={handleReply} className="flex-1 flex items-center justify-center gap-2 h-full rounded-lg font-medium active:opacity-70" style={{ backgroundColor: 'var(--primary)', color: 'var(--color-on-primary)' }}>
+                <Glassify><button onClick={handleReply} className="flex-1 flex items-center justify-center gap-2 h-full rounded-lg font-medium active:opacity-70" style={{ backgroundColor: 'var(--primary)', color: 'var(--color-on-primary)' }}>
                   <i className="ri-reply-line w-5 h-5"></i> 回复
-                </button>
-                <button onClick={handleForward} className="flex-1 flex items-center justify-center gap-2 h-full rounded-lg font-medium active:opacity-70" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)', color: 'var(--foreground-secondary)' }}>
+                </button></Glassify>
+                <Glassify><button onClick={handleForward} className="flex-1 flex items-center justify-center gap-2 h-full rounded-lg font-medium active:opacity-70" style={{ backgroundColor: 'rgba(var(--tech-cyan-rgb), 0.05)', border: '0.6px solid var(--color-border-soft)', color: 'var(--foreground-secondary)' }}>
                   <i className="ri-corner-up-right-line w-5 h-5"></i> 转发
-                </button>
+                </button></Glassify>
               </div>
             </div>
           ) : selectedIds.size > 1 ? (
@@ -1047,9 +1048,9 @@ function MailPageInner() {
                 <h2 className="text-[16px] font-semibold" style={{ color: 'var(--foreground)' }}>
                   已选择 {selectedIds.size} 封邮件
                 </h2>
-                <button onClick={() => setSelectedIds(new Set())} className="text-sm" style={{ color: 'var(--primary)' }}>
+                <Glassify><button onClick={() => setSelectedIds(new Set())} className="text-sm" style={{ color: 'var(--primary)' }}>
                   清除选择
-                </button>
+                </button></Glassify>
               </div>
               {Array.from(selectedIds).slice(0, 5).map(id => {
                 const email = emails.find(e => e.id === id)

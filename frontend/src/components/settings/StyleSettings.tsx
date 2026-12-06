@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useSettings } from '@/hooks/useSettings'
 import { Minus, Plus, Columns2, Layout2, LayoutRow, CollapseVertical } from '@/lib/icons'
 import { Seg } from '@/components/ui/Seg'
@@ -20,21 +21,21 @@ export function StyleSettings() {
               <div style={{ fontSize: 12, color: 'var(--foreground-tertiary)' }}>调整邮件正文与界面文字大小</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <button onClick={() => {
+              <Glassify><button onClick={() => {
                 const idx = sizes.indexOf((settings.font_size || 'medium') as 'small' | 'medium' | 'large')
                 setSetting('font_size', sizes[Math.max(0, idx - 1)])
               }} style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: 'var(--muted)', color: 'var(--foreground-secondary)', border: 'none', cursor: 'pointer' }}>
                 <Minus style={{ fontSize: 16, width: 16, height: 16, color: 'var(--foreground-secondary)' }} />
-              </button>
+              </button></Glassify>
               <div style={{ padding: '6px 16px', borderRadius: 8, border: '0.6px solid var(--color-border)', backgroundColor: 'var(--accent)', minWidth: 95, textAlign: 'center' }}>
                 <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--foreground)' }}>{sizeLabels[settings.font_size || 'medium']}</span>
               </div>
-              <button onClick={() => {
+              <Glassify><button onClick={() => {
                 const idx = sizes.indexOf((settings.font_size || 'medium') as 'small' | 'medium' | 'large')
                 setSetting('font_size', sizes[Math.min(sizes.length - 1, idx + 1)])
               }} style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: 'var(--muted)', color: 'var(--foreground-secondary)', border: 'none', cursor: 'pointer' }}>
                 <Plus style={{ fontSize: 16, width: 16, height: 16, color: 'var(--foreground-secondary)' }} />
-              </button>
+              </button></Glassify>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', ...section, gap: 12, flexWrap: 'wrap' }}>

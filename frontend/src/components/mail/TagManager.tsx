@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
@@ -75,7 +76,7 @@ export function TagManager({ email, onClose }: { email: Email; onClose: () => vo
         <span className="flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: 'var(--foreground)' }}>
           <TagIcon className="w-4 h-4" style={{ color: 'var(--primary)' }} /> 标签
         </span>
-        <button onClick={onClose} aria-label="关闭" className="w-6 h-6 flex items-center justify-center rounded transition-colors" style={{ color: 'var(--foreground-tertiary)' }}><X className="w-4 h-4" /></button>
+        <Glassify><button onClick={onClose} aria-label="关闭" className="w-6 h-6 flex items-center justify-center rounded transition-colors" style={{ color: 'var(--foreground-tertiary)' }}><X className="w-4 h-4" /></button></Glassify>
       </div>
 
       {emailTags.length > 0 && (
@@ -83,7 +84,7 @@ export function TagManager({ email, onClose }: { email: Email; onClose: () => vo
           {emailTags.map(t => (
             <span key={t.id} style={chipStyle(true)}>
               {t.name}
-              <button onClick={() => removeEmailTag(t.id)} aria-label={`移除 ${t.name}`} className="flex items-center justify-center w-3.5 h-3.5 rounded-full hover:bg-[rgba(0,0,0,0.08)]"><X className="w-3 h-3" /></button>
+              <Glassify><button onClick={() => removeEmailTag(t.id)} aria-label={`移除 ${t.name}`} className="flex items-center justify-center w-3.5 h-3.5 rounded-full hover:bg-[rgba(0,0,0,0.08)]"><X className="w-3 h-3" /></button></Glassify>
             </span>
           ))}
         </div>
@@ -93,7 +94,7 @@ export function TagManager({ email, onClose }: { email: Email; onClose: () => vo
         <div className="flex flex-wrap gap-1.5 mb-3">
           {allTags.map(t => {
             const active = emailTags.some(x => x.id === t.id)
-            return <button key={t.id} onClick={() => toggle(t)} disabled={busy} style={chipStyle(active)}>{t.name}</button>
+            return <Glassify key={t.id}><button key={t.id} onClick={() => toggle(t)} disabled={busy} style={chipStyle(active)}>{t.name}</button></Glassify>
           })}
         </div>
       )}
@@ -107,11 +108,11 @@ export function TagManager({ email, onClose }: { email: Email; onClose: () => vo
           className="flex-1 min-w-0 h-8 px-2.5 rounded-[8px] outline-none text-[12px]"
           style={{ backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)', color: 'var(--foreground)' }}
         />
-        <button onClick={create} disabled={busy || !newName.trim()} aria-label="创建标签"
+        <Glassify><button onClick={create} disabled={busy || !newName.trim()} aria-label="创建标签"
           className="w-8 h-8 flex items-center justify-center rounded-[8px] transition-opacity disabled:opacity-40"
           style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)' }}>
           <Plus className="w-4 h-4" />
-        </button>
+        </button></Glassify>
       </div>
       <p className="mt-2 text-[11px]" style={{ color: 'var(--foreground-tertiary)' }}>点击标签为本封邮件添加/移除，回车创建并应用。</p>
     </div>

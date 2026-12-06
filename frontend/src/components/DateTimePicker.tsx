@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Calendar, ChevronDown, ChevronRight, ChevronUp, ArrowLeft } from '@/lib/icons'
@@ -21,15 +22,15 @@ function TimeStepper({ label, value, step }: { label: string; value: number; ste
   return (
     <div className="flex items-center gap-1.5">
       <div className="flex flex-col items-center">
-        <button type="button" onClick={() => step(1)}
+        <Glassify><button type="button" onClick={() => step(1)}
           className="w-7 h-5 flex items-center justify-center rounded hover:bg-[var(--muted)] active:opacity-60 transition-colors" style={{ color: 'var(--foreground-tertiary)' }}>
           <ChevronUp className="w-3.5 h-3.5" />
-        </button>
+        </button></Glassify>
         <span className="w-12 text-center text-[15px] font-semibold leading-6 tabular-nums" style={{ color: 'var(--foreground)' }}>{pad(value)}</span>
-        <button type="button" onClick={() => step(-1)}
+        <Glassify><button type="button" onClick={() => step(-1)}
           className="w-7 h-5 flex items-center justify-center rounded hover:bg-[var(--muted)] active:opacity-60 transition-colors" style={{ color: 'var(--foreground-tertiary)' }}>
           <ChevronDown className="w-3.5 h-3.5" />
-        </button>
+        </button></Glassify>
       </div>
       <span className="text-[11px]" style={{ color: 'var(--muted-foreground)' }}>{label}</span>
     </div>
@@ -137,14 +138,14 @@ export function DateTimePicker({ value, onChange, className }: {
 
   return (
     <div ref={ref} className={`relative ${className || ''}`}>
-      <button type="button" onClick={() => setOpen(!open)}
+      <Glassify><button type="button" onClick={() => setOpen(!open)}
         className="flex items-center gap-2 h-9 px-3 rounded-lg text-sm outline-none transition-colors hover:bg-[var(--muted)] cursor-pointer"
         style={{ backgroundColor: 'var(--color-bg-secondary)', border: '0.6px solid var(--color-border)', color: 'var(--foreground)' }}
       >
         <Calendar className="w-4 h-4 shrink-0" style={{ color: 'var(--foreground-secondary)' }} />
         <span className="text-[12px] font-medium whitespace-nowrap" style={{ color: 'var(--foreground-secondary)' }}>{display}</span>
         <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} style={{ color: 'var(--foreground-tertiary)' }} />
-      </button>
+      </button></Glassify>
 
       {open && pos && createPortal((
         <div ref={dropdownRef}
@@ -152,15 +153,15 @@ export function DateTimePicker({ value, onChange, className }: {
           style={{ position: 'fixed', top: pos.top, left: pos.left, zIndex: 9999, backgroundColor: 'var(--color-bg-card)', border: '0.6px solid var(--color-border)', boxShadow: 'var(--shadow-lg), 0 0 0 0.6px rgba(var(--tech-cyan-rgb), 0.12)', width: 268, padding: 12 }}
         >
           <div className="flex items-center justify-between mb-2">
-            <button type="button" onClick={() => setViewDate(new Date(year, month - 1, 1))}
+            <Glassify><button type="button" onClick={() => setViewDate(new Date(year, month - 1, 1))}
               className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[var(--muted)] transition-colors" style={{ color: 'var(--foreground-secondary)' }}>
               <ArrowLeft className="w-4 h-4" />
-            </button>
+            </button></Glassify>
             <span className="text-[13px] font-semibold" style={{ color: 'var(--foreground)' }}>{year}年{month + 1}月</span>
-            <button type="button" onClick={() => setViewDate(new Date(year, month + 1, 1))}
+            <Glassify><button type="button" onClick={() => setViewDate(new Date(year, month + 1, 1))}
               className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[var(--muted)] transition-colors" style={{ color: 'var(--foreground-secondary)' }}>
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </button></Glassify>
           </div>
 
           <div className="grid grid-cols-7 gap-0.5 mb-1">
@@ -176,7 +177,7 @@ export function DateTimePicker({ value, onChange, className }: {
               const sel = isSelected(day)
               const today = isToday(day)
               return (
-                <button key={i} type="button" onClick={() => setSelectedDate(new Date(year, month, day))}
+                <Glassify key={i}><button key={i} type="button" onClick={() => setSelectedDate(new Date(year, month, day))}
                   className="h-7 flex items-center justify-center rounded-[6px] text-[12px] transition-colors"
                   style={{
                     backgroundColor: sel ? 'var(--tech-cyan)' : today ? 'rgba(var(--tech-cyan-rgb), 0.10)' : 'transparent',
@@ -185,7 +186,7 @@ export function DateTimePicker({ value, onChange, className }: {
                     border: today && !sel ? '0.6px solid rgba(var(--tech-cyan-rgb), 0.35)' : 'none',
                     boxShadow: sel ? '0 0 10px rgba(var(--tech-cyan-rgb), 0.3)' : 'none',
                   }}
-                >{day}</button>
+                >{day}</button></Glassify>
               )
             })}
           </div>
@@ -197,12 +198,12 @@ export function DateTimePicker({ value, onChange, className }: {
           </div>
 
           <div className="flex items-center justify-between mt-3 pt-3" style={{ borderTop: '0.6px solid var(--color-border-soft)' }}>
-            <button type="button" onClick={() => setOpen(false)}
+            <Glassify><button type="button" onClick={() => setOpen(false)}
               className="h-8 px-3 rounded-lg text-[12px] transition-colors hover:bg-[var(--muted)]"
-              style={{ color: 'var(--foreground-tertiary)' }}>取消</button>
-            <button type="button" onClick={confirm}
+              style={{ color: 'var(--foreground-tertiary)' }}>取消</button></Glassify>
+            <Glassify><button type="button" onClick={confirm}
               className="h-8 px-4 rounded-lg text-[12px] font-semibold transition-opacity hover:opacity-90"
-              style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', fontFamily: 'var(--font-display)' }}>确定</button>
+              style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', fontFamily: 'var(--font-display)' }}>确定</button></Glassify>
           </div>
         </div>
       ), document.body)}

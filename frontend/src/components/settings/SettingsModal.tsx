@@ -82,6 +82,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
               )}
             </div>
           </div>
+          <Glassify>
           <button
             onClick={onClose}
             aria-label="关闭"
@@ -91,6 +92,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
           >
             <i className="ri-close-line" style={{ fontSize: 18 }}></i>
           </button>
+          </Glassify>
         </div>
 
         {/* Panel Body */}
@@ -105,6 +107,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
               const Icon = item.icon
               const active = activeKey === item.key
               return (
+                <Glassify key={item.key}>
                 <button
                   key={item.key}
                   onClick={() => setActiveKey(item.key)}
@@ -138,6 +141,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
                   <Icon style={{ fontSize: 17, width: 17, height: 17, flexShrink: 0, color: active ? 'var(--tech-cyan)' : 'var(--color-text-muted)' }} />
                   <span style={{ fontSize: isMobile ? 14 : 13, whiteSpace: 'nowrap', letterSpacing: '0.2px' }}>{item.label}</span>
                 </button>
+                </Glassify>
               )
             })}
           </nav>

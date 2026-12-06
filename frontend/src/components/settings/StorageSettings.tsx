@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { useSettings } from '@/hooks/useSettings'
@@ -20,7 +21,7 @@ function DirTree({ entries, onSelect, selected, depth = 0 }: {
         const isSelected = selected === e.path
         return (
           <div key={e.path}>
-            <button
+            <Glassify><button
               onClick={() => e.is_dir && onSelect(e.path)}
               className="flex items-center gap-2 w-full text-left px-2 py-1.5 rounded-[6px] text-[12px] transition-colors hover:bg-[var(--accent)]"
               style={{
@@ -36,7 +37,7 @@ function DirTree({ entries, onSelect, selected, depth = 0 }: {
                 <FileText className="w-[15px] h-[15px] shrink-0" style={{ color: 'var(--foreground-tertiary)' }} />
               )}
               <span className="truncate">{e.name}</span>
-            </button>
+            </button></Glassify>
             {e.subdirs && e.subdirs.length > 0 && (
               <DirTree entries={e.subdirs} onSelect={onSelect} selected={selected} depth={depth + 1} />
             )}
@@ -183,13 +184,13 @@ export function StorageSettings() {
               <div style={{ fontSize: 12, color: 'var(--foreground-tertiary)' }}>邮件 .eml 文件与附件的存储路径</div>
             </div>
             {!editingPath ? (
-              <button onClick={handleStartEdit} disabled={!hasAccount} title={!hasAccount ? '请先添加邮箱账号' : '点击修改归档目录'}
+              <Glassify><button onClick={handleStartEdit} disabled={!hasAccount} title={!hasAccount ? '请先添加邮箱账号' : '点击修改归档目录'}
                 className="storage-dir-btn"
                 style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 8, fontSize: 13, fontWeight: 500, backgroundColor: 'var(--accent)', border: '0.6px solid var(--color-border)', color: 'var(--foreground-secondary)', opacity: hasAccount ? 1 : 0.5, cursor: hasAccount ? 'pointer' : 'not-allowed', transition: 'all 0.2s' }}>
                 <Folder style={{ fontSize: 16, width: 16, height: 16, flexShrink: 0, color: 'var(--gold)' }} />
                 <span className="storage-dir-path" style={{ fontFamily: 'monospace' }}>{hasAccount ? archivePath : '添加账号后显示'}</span>
                 <Edit style={{ fontSize: 14, width: 14, height: 14, flexShrink: 0, color: 'var(--foreground-tertiary)' }} />
-              </button>
+              </button></Glassify>
             ) : (
               <div className="flex-1 max-w-[600px] ml-8 storage-path-edit">
                 <div className="flex items-center gap-2">
@@ -197,8 +198,8 @@ export function StorageSettings() {
                     className="flex-1 h-10 px-3 rounded-lg outline-none text-[13px] font-mono bg-transparent"
                     style={{ border: '0.6px solid var(--color-border)', color: 'var(--foreground)' }}
                     placeholder="输入归档路径，如 ~/lzmail/archives" />
-                  <button onClick={handleSavePath} className="px-3 h-10 rounded-lg text-[12px] font-medium transition-all" style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', fontFamily: 'var(--font-display)' }}>确定</button>
-                  <button onClick={handleCancelEdit} className="px-3 h-10 rounded-lg text-[12px] font-medium transition-all" style={{ border: '0.6px solid var(--color-border)', color: 'var(--foreground-tertiary)' }}>取消</button>
+                  <Glassify><button onClick={handleSavePath} className="px-3 h-10 rounded-lg text-[12px] font-medium transition-all" style={{ backgroundColor: 'var(--tech-cyan)', color: 'var(--color-on-primary)', fontFamily: 'var(--font-display)' }}>确定</button></Glassify>
+                  <Glassify><button onClick={handleCancelEdit} className="px-3 h-10 rounded-lg text-[12px] font-medium transition-all" style={{ border: '0.6px solid var(--color-border)', color: 'var(--foreground-tertiary)' }}>取消</button></Glassify>
                 </div>
                 <div className="relative mt-2" ref={treeRef}>
                   {dirLoading && <div className="text-[12px] py-2" style={{ color: 'var(--muted-foreground)' }}>加载中...</div>}
@@ -228,9 +229,9 @@ export function StorageSettings() {
               <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--foreground)', fontFamily: 'var(--font-display)' }}>目录结构</div>
               <div style={{ fontSize: 12, color: 'var(--foreground-tertiary)' }}>当前归档文件的组织方式预览</div>
             </div>
-            <button onClick={reloadTree} className="flex items-center gap-1.5 px-3 h-8 rounded-lg text-xs font-medium transition-opacity hover:opacity-80" style={{ backgroundColor: 'var(--muted)', color: 'var(--foreground-secondary)' }}>
+            <Glassify><button onClick={reloadTree} className="flex items-center gap-1.5 px-3 h-8 rounded-lg text-xs font-medium transition-opacity hover:opacity-80" style={{ backgroundColor: 'var(--muted)', color: 'var(--foreground-secondary)' }}>
               <RefreshCw className="w-3.5 h-3.5" /> 刷新
-            </button>
+            </button></Glassify>
           </div>
           <div className="mt-4 rounded-[12px] p-5 max-h-[280px] overflow-auto" style={{ backgroundColor: 'var(--accent)', border: '0.6px solid var(--color-border)' }}>
             {storageRoot ? <StorageTreeView root={storageRoot} /> : (
@@ -267,7 +268,7 @@ export function StorageSettings() {
                   options={accounts.map(a => ({ value: String(a.id), label: a.name || a.email }))} />
               )}
               {accounts.length > 0 && (
-                <button onClick={async () => {
+                <Glassify><button onClick={async () => {
                   const acc = accounts.find(a => a.id === cleanupAccountId) || accounts[0]
                   const d = parseInt(settings.auto_cleanup_days || '30') || 30
                   if (d === 0) { toast.info('自动清理未启用'); return }
@@ -278,7 +279,7 @@ export function StorageSettings() {
                   } catch (e: any) { toast.error(e.message || '获取清理预览失败') }
                 }} className="flex items-center gap-1.5 px-3 h-9 rounded-lg text-[12px] font-medium transition-all hover:opacity-80" style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', border: '0.6px solid color-mix(in srgb, var(--danger) 30%, transparent)', fontFamily: 'var(--font-display)' }}>
                   <Trash2 className="w-3.5 h-3.5" /> 立即清理
-                </button>
+                </button></Glassify>
               )}
             </div>
           </div>

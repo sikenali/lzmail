@@ -1,4 +1,5 @@
 'use client'
+import { Glassify } from '@/components/liquid-glass/glassify'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
@@ -146,7 +147,7 @@ const RichTextEditorInner = forwardRef<RichTextEditorHandle, RichTextEditorProps
           </ToolbarBtn>
           <div className="flex-1" />
           <Tooltip text="撤销" side="bottom">
-            <button
+            <Glassify><button
               onClick={() => editor.chain().focus().undo().run()}
               disabled={!editor.can().undo()}
               aria-label="撤销"
@@ -155,10 +156,10 @@ const RichTextEditorInner = forwardRef<RichTextEditorHandle, RichTextEditorProps
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: 'var(--foreground-secondary)' }}>
                 <path d="M3 7v6h6" /><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6.6 2.8L3 13" />
               </svg>
-            </button>
+            </button></Glassify>
           </Tooltip>
           <Tooltip text="重做" side="bottom">
-            <button
+            <Glassify><button
               onClick={() => editor.chain().focus().redo().run()}
               disabled={!editor.can().redo()}
               aria-label="重做"
@@ -167,7 +168,7 @@ const RichTextEditorInner = forwardRef<RichTextEditorHandle, RichTextEditorProps
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: 'var(--foreground-secondary)' }}>
                 <path d="M21 7v6h-6" /><path d="M3 17a9 9 0 019-9 9 9 0 016.6 2.8L21 13" />
               </svg>
-            </button>
+            </button></Glassify>
           </Tooltip>
         </div>
         {/* Editor */}
@@ -195,14 +196,14 @@ function ToolbarBtn({
 }) {
   return (
     <Tooltip text={title} side="bottom">
-      <button
+      <Glassify><button
         onClick={onClick}
         aria-label={title}
         className={`w-7 h-7 flex items-center justify-center rounded-lg transition-colors ${isActive ? 'bg-[var(--muted)]' : 'hover:bg-[var(--muted)]'}`}
         style={{ color: isActive ? 'var(--primary)' : 'var(--foreground-secondary)' }}
       >
         {children}
-      </button>
+      </button></Glassify>
     </Tooltip>
   )
 }

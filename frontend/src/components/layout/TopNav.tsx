@@ -256,6 +256,7 @@ export function TopNav({
                   {MAIL_NAV_ITEMS.map(item => {
                     const active = isActive(item.href, fullPath)
                     return (
+                      <Glassify key={item.href}>
                       <button
                         key={item.href}
                         onClick={() => { setFolderMenuOpen(false); handleNavClick(item.href) }}
@@ -303,6 +304,7 @@ export function TopNav({
                           </span>
                         )}
                       </button>
+                      </Glassify>
                     )
                   })}
                 </div>

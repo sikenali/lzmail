@@ -34,8 +34,8 @@ lzc/output.lpk
 lzc/node-bin
 lzmail
 chrome-audit.log
-docs/ui-audit-*.md
 
-# Local scripts/docs not meant for the shared remote
+# Local scripts/docs/tests not meant for the shared remote
 scripts/e2e/
-docs/superpowers/
+docs/
+tests/

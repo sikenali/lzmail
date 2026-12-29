@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="env" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a7a"/>
+      <stop offset="0.55" stop-color="#ee3434"/>
+      <stop offset="1" stop-color="#c91f1f"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a9a"/>
+      <stop offset="1" stop-color="#ea4a4a"/>
+    </linearGradient>
+    <linearGradient id="cat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1eaea"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 猫耳朵 -->
+  <path d="M 138 210 Q 152 116 188 112 Q 226 116 244 190 L 138 210 Z" fill="url(#cat)"/>
+  <path d="M 374 210 Q 360 116 324 112 Q 286 116 268 190 L 374 210 Z" fill="url(#cat)"/>
+
+  <!-- 猫头 (加宽圆润) -->
+  <path d="M 122 310 Q 104 158 256 152 Q 408 158 390 310 Q 390 330 340 332 L 172 332 Q 122 330 122 310 Z" fill="url(#cat)"/>
+
+  <!-- 信封背板 -->
+  <path d="M 80 262 L 432 262 L 432 404 Q 432 462 374 462 L 138 462 Q 80 462 80 404 Z" fill="url(#env)"/>
+
+  <!-- 信封前翻盖 V -->
+  <path d="M 80 262 L 256 374 L 432 262 L 432 404 Q 432 462 374 462 L 138 462 Q 80 462 80 404 Z" fill="url(#flap)"/>
+
+  <!-- 猫眼 -->
+  <ellipse cx="204" cy="214" rx="17" ry="25" fill="#1a1a1a"/>
+  <ellipse cx="308" cy="214" rx="17" ry="25" fill="#1a1a1a"/>
+
+  <!-- 嘴 -->
+  <path d="M 234 272 Q 256 290 278 272" stroke="#1a1a1a" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,458 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  lpk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/package-lock.json
+            desktop/package-lock.json
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Install lzc-cli
+        run: |
+          npm install -g @lazycatcloud/lzc-cli
+          lzc-cli --version
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --registry https://registry.npmmirror.com
+          npm run build
+
+      - name: Generate icon from logo
+        working-directory: frontend
+        run: |
+          node -e "
+            const sharp = require('sharp');
+            sharp('public/logo.png')
+              .resize(512, 512)
+              .png()
+              .toFile('../lzc/icon.png')
+              .then(() => console.log('icon generated'));
+          "
+
+      - name: Build and Release LPK
+        working-directory: lzc
+        env:
+          LPK_VERSION: ${{ github.ref_name }}
+        run: |
+          VERSION=$(echo "${LPK_VERSION}" | sed 's/^v//')
+          VERSION="${VERSION:-0.0.0}"
+          echo "Building version: $VERSION"
+          export LPK_VERSION="$VERSION"
+          bash build.sh
+          node $(npm root -g)/@lazycatcloud/lzc-cli/scripts/cli.js project release -o output.lpk
+          LPK_NAME="cloud.lazycat.app.lzmail-v${VERSION}.lpk"
+          mv output.lpk "$LPK_NAME"
+          echo "Generated: $LPK_NAME"
+
+      - name: Upload LPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lpk
+          path: lzc/*.lpk
+
+  desktop-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/package-lock.json
+            desktop/package-lock.json
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Get version
+        id: version
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build frontend
+        shell: bash
+        working-directory: frontend
+        run: |
+          npm ci --registry https://registry.npmmirror.com
+          # package-lock 仅在 Linux 上生成，缺少 Windows 原生可选依赖，显式补装
+          npm install --no-save lightningcss-win32-x64-msvc@1.32.0 @tailwindcss/oxide-win32-x64-msvc@4.3.3 --registry https://registry.npmmirror.com
+          npm run build
+
+      - name: Embed frontend assets
+        shell: bash
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cp -a frontend/out/. backend/internal/webui/dist/
+          echo "{\"version\":\"$VERSION\"}" > backend/internal/webui/dist/version.json
+
+      - name: Build backend binary
+        shell: bash
+        working-directory: backend
+        run: |
+          mkdir -p ../desktop/bin
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath \
+            -ldflags="-s -w -X main.desktopBuild=true" \
+            -o "../desktop/bin/lzmail.exe" ./cmd/lzmail
+
+      - name: Build Electron Windows portable + installer exe
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          npm ci --registry https://registry.npmmirror.com
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          # portable + NSIS 安装版一次构建；安装版 artifactName 用单引号避免 bash 展开 ${version}
+          npx electron-builder --win portable nsis --x64 --publish never \
+            --config.nsis.artifactName='lzmail-windows-x64-setup-${version}.exe' \
+            --config.nsis.oneClick=false \
+            --config.nsis.allowToChangeInstallationDirectory=true
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: desktop/release/lzmail-windows-x64-*.exe
+
+  desktop-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/package-lock.json
+            desktop/package-lock.json
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --registry https://registry.npmmirror.com
+          npm run build
+
+      - name: Embed frontend assets
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cp -a frontend/out/. backend/internal/webui/dist/
+          echo "{\"version\":\"$VERSION\"}" > backend/internal/webui/dist/version.json
+
+      - name: Build backend binary
+        working-directory: backend
+        run: |
+          mkdir -p ../desktop/bin
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath \
+            -ldflags="-s -w -X main.desktopBuild=true" \
+            -o "../desktop/bin/lzmail" ./cmd/lzmail
+
+      - name: Build Electron Linux packages
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          npm ci --registry https://registry.npmmirror.com
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          npx electron-builder --linux AppImage deb --x64 --publish never
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            desktop/release/lzmail-linux-x64-*.AppImage
+            desktop/release/lzmail-linux-x64-*.deb
+
+  desktop-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/package-lock.json
+            desktop/package-lock.json
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --registry https://registry.npmmirror.com
+          # package-lock 仅在 Linux 上生成，缺少 macOS 原生可选依赖，按 runner 架构补装
+          ARCH=$(uname -m)
+          if [ "$ARCH" = "arm64" ]; then
+            npm install --no-save lightningcss-darwin-arm64@1.32.0 @tailwindcss/oxide-darwin-arm64@4.3.3 --registry https://registry.npmmirror.com
+          else
+            npm install --no-save lightningcss-darwin-x64@1.32.0 @tailwindcss/oxide-darwin-x64@4.3.3 --registry https://registry.npmmirror.com
+          fi
+          npm run build
+
+      - name: Embed frontend assets
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cp -a frontend/out/. backend/internal/webui/dist/
+          echo "{\"version\":\"$VERSION\"}" > backend/internal/webui/dist/version.json
+
+      - name: Install Electron tooling
+        working-directory: desktop
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          npm ci --registry https://registry.npmmirror.com
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Build macOS x86_64 dmg
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          mkdir -p desktop/bin
+          rm -f desktop/bin/lzmail
+          (cd backend && CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath \
+            -ldflags="-s -w -X main.desktopBuild=true" \
+            -o "../desktop/bin/lzmail" ./cmd/lzmail)
+          (cd desktop && npx electron-builder --mac dmg --x64 --publish never)
+          mv "desktop/release/lzmail-macos-x64-$VERSION.dmg" "desktop/release/lzmail-macos-x86_64-$VERSION.dmg"
+
+      - name: Build macOS arm64 dmg
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          rm -f desktop/bin/lzmail
+          (cd backend && CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath \
+            -ldflags="-s -w -X main.desktopBuild=true" \
+            -o "../desktop/bin/lzmail" ./cmd/lzmail)
+          (cd desktop && npx electron-builder --mac dmg --arm64 --publish never)
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: desktop/release/lzmail-macos-*.dmg
+
+  # 移动端（APK / IPA）打包。仓库不提交 android/ ios/ 原生工程：
+  # 构建时用 Capacitor 现生成原生壳并嵌入 frontend/out 静态产物。
+  # APK 使用 Android 调试密钥自动签名（debug-signed），可直接安装；
+  # IPA 为无签名模拟器构建（安装到设备需后续接入 Apple 证书/描述文件）。
+  mobile-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --registry https://registry.npmmirror.com
+          npm run build
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: Scaffold Capacitor android project
+        run: |
+          mkdir -p mobile
+          cd mobile
+          npm init -y > /dev/null
+          npm install @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6 @capacitor/assets@^3 --registry https://registry.npmmirror.com
+          # 应用名用「懒猫微邮」（写入 strings.xml app_name / iOS CFBundleDisplayName）
+          npx cap init "懒猫微邮" "cloud.lazycat.app.lzmail" --web-dir ../frontend/out
+          npx cap add android
+          # 用「白猫红信封」新设计替换 Capacitor 模板默认图标
+          node ../scripts/generate-cap-assets.js ./assets ../frontend/public/favicon.svg
+          npx capacitor-assets generate --android
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+
+      - name: Rename APK
+        working-directory: mobile/android
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cp app/build/outputs/apk/debug/app-debug.apk "lzmail-android-${VERSION}-debug.apk"
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: mobile/android/lzmail-android-*-debug.apk
+
+  mobile-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --registry https://registry.npmmirror.com
+          # package-lock 仅在 Linux 上生成，缺少 macOS 原生可选依赖，按 runner 架构补装
+          ARCH=$(uname -m)
+          if [ "$ARCH" = "arm64" ]; then
+            npm install --no-save lightningcss-darwin-arm64@1.32.0 @tailwindcss/oxide-darwin-arm64@4.3.3 --registry https://registry.npmmirror.com
+          else
+            npm install --no-save lightningcss-darwin-x64@1.32.0 @tailwindcss/oxide-darwin-x64@4.3.3 --registry https://registry.npmmirror.com
+          fi
+          npm run build
+
+      - name: Scaffold Capacitor ios project
+        run: |
+          mkdir -p mobile
+          cd mobile
+          npm init -y > /dev/null
+          npm install @capacitor/core@^6 @capacitor/cli@^6 @capacitor/ios@^6 @capacitor/assets@^3 --registry https://registry.npmmirror.com
+          # 应用名用「懒猫微邮」（写入 strings.xml app_name / iOS CFBundleDisplayName）
+          npx cap init "懒猫微邮" "cloud.lazycat.app.lzmail" --web-dir ../frontend/out
+          npx cap add ios
+          # 用「白猫红信封」新设计替换 Capacitor 模板默认图标
+          node ../scripts/generate-cap-assets.js ./assets ../frontend/public/favicon.svg
+          npx capacitor-assets generate --ios
+          npx cap sync ios
+
+      - name: Build unsigned IPA (simulator)
+        working-directory: mobile/ios/App
+        run: |
+          # Capacitor 的 Pods（Capacitor/CapacitorCordova framework）只接入 App.xcworkspace，
+          # 必须用 -workspace 构建，否则 swift 无法 resolve module 'Capacitor'
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
+            -sdk iphonesimulator -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
+            build
+          mkdir -p Payload
+          cp -R build/Build/Products/Debug-iphonesimulator/App.app Payload/
+          VERSION="${{ steps.version.outputs.version }}"
+          zip -r "lzmail-ios-${VERSION}-unsigned.ipa" Payload
+
+      - name: Upload iOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: mobile/ios/App/lzmail-ios-*-unsigned.ipa
+
+  publish:
+    needs: [lpk, desktop-windows, desktop-linux, desktop-macos, mobile-android, mobile-ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: List artifacts
+        run: ls -lh dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: LZMail v${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          files: |
+            dist/*
